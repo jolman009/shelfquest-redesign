@@ -1,0 +1,212 @@
+/* client2/src/pages/SignUpV2.css */
+.signup-v2-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background-color: var(--md-sys-color-surface, #f6f8ff);
+  transition: background-color 0.3s ease;
+}
+
+.signup-v2-container.dark {
+  background-color: var(--md-sys-color-surface, #111318);
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 2.5rem;
+  border-radius: 28px;
+  background-color: var(--md-sys-color-surface-container-high, #e6e8f0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 6px 16px rgba(0, 0, 0, 0.06);
+  min-width: 0;
+}
+
+.dark .signup-card {
+  background-color: var(--md-sys-color-surface-container-high, #1e2028);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.signup-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.signup-logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.signup-logo-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.signup-logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.signup-header h1 {
+  color: var(--md-sys-color-on-surface, #1a1c28);
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+}
+
+.dark .signup-header h1 {
+  color: var(--md-sys-color-on-surface, #e2e2e9);
+}
+
+.signup-header p {
+  color: var(--md-sys-color-on-surface-variant, #434752);
+}
+
+.dark .signup-header p {
+  color: var(--md-sys-color-on-surface-variant, #c3c6cf);
+}
+
+/* Auth divider (or separator) */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0;
+  color: var(--md-sys-color-on-surface-variant, #434752);
+  font-size: 0.8rem;
+  text-transform: lowercase;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--md-sys-color-outline-variant, #c4c6d0);
+}
+
+.dark .auth-divider {
+  color: var(--md-sys-color-on-surface-variant, #c3c6cf);
+}
+
+.dark .auth-divider::before,
+.dark .auth-divider::after {
+  background-color: var(--md-sys-color-outline-variant, #44464f);
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ================================================
+   PASSWORD REQUIREMENTS - Prominent callout
+   ================================================ */
+.password-requirements {
+  padding: 1rem 1.25rem;
+  background: var(--md-sys-color-secondary-container, #cce5ff);
+  border-radius: 12px;
+  border-left: 4px solid var(--md-sys-color-secondary, #0077b6);
+}
+
+.dark .password-requirements {
+  background: var(--md-sys-color-secondary-container, #1a3a50);
+  border-left-color: var(--md-sys-color-secondary, #7fc8f8);
+}
+
+.requirement-item {
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.25rem 0;
+  transition: color 0.2s ease;
+}
+
+.requirement-item.met {
+  color: var(--md-sys-color-primary, #023e8a);
+}
+
+.dark .requirement-item.met {
+  color: var(--md-sys-color-primary, #a4c9ff);
+}
+
+.requirement-item.unmet {
+  color: var(--md-sys-color-error, #ba1a1a);
+}
+
+.dark .requirement-item.unmet {
+  color: var(--md-sys-color-error, #ffb4ab);
+}
+
+/* ================================================
+   FOOTER
+   ================================================ */
+.signup-footer {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.signup-footer p {
+  color: var(--md-sys-color-on-surface-variant, #434752);
+}
+
+.dark .signup-footer p {
+  color: var(--md-sys-color-on-surface-variant, #c3c6cf);
+}
+
+.signup-link {
+  color: var(--md-sys-color-primary, #023e8a);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.dark .signup-link {
+  color: var(--md-sys-color-primary, #a4c9ff);
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+.google-signin-fallback {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border-radius: 12px;
+  border: 1px solid var(--md-sys-color-outline-variant, #c4c6d0);
+}
+
+.google-signin-fallback__icon {
+  font-size: 1.125rem;
+  color: var(--md-sys-color-on-surface-variant, #434752);
+}
+
+.google-signin-fallback__retry {
+  margin-left: auto;
+  padding: 0.125rem 0.5rem;
+}
+
+@media (max-width: 480px) {
+  .google-signin-fallback__retry {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 390px) {
+  .signup-v2-container { padding: 1rem 0.75rem; }
+  .signup-card { padding: 1.5rem 1rem; }
+}

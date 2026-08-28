@@ -1,0 +1,191 @@
+/* ShelfQuest 2026 foundation contract. New components consume these semantic
+   tokens instead of page-local colors, typography, control sizes, or motion. */
+:root {
+  --sq-color-canvas: var(--md-sys-color-background);
+  --sq-color-surface: var(--md-sys-color-surface);
+  --sq-color-surface-container: var(--md-sys-color-surface-container, var(--md-sys-color-surface));
+  --sq-color-surface-raised: var(--md-sys-color-surface-container-high);
+  --sq-color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --sq-color-text: var(--md-sys-color-on-surface);
+  --sq-color-text-muted: var(--md-sys-color-on-surface-variant);
+  --sq-color-action: var(--md-sys-color-primary);
+  --sq-color-on-action: var(--md-sys-color-on-primary);
+  --sq-color-border: var(--md-sys-color-outline-variant);
+  --sq-color-outline-variant: var(--md-sys-color-outline-variant);
+  --sq-color-secondary-container: var(--md-sys-color-secondary-container);
+  --sq-color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --sq-color-focus: var(--md-sys-color-primary);
+  --sq-color-danger: var(--md-sys-color-error);
+  --sq-color-success: var(--sq-green, #1f8a5b);
+
+  --sq-font-family: var(--sq-font-sans, Inter, system-ui, -apple-system, 'Segoe UI', sans-serif);
+  --sq-font-size-body: 1rem;
+  --sq-line-height-body: 1.5;
+  --sq-font-size-label: 0.875rem;
+  --sq-line-height-label: 1.25rem;
+
+  --sq-control-min-size: 44px;
+  --sq-control-radius: 999px;
+  --sq-radius-small: var(--md-sys-shape-corner-small, 8px);
+  --sq-radius-medium: var(--md-sys-shape-corner-medium, 12px);
+  --sq-radius-large: var(--md-sys-shape-corner-large, 16px);
+  --sq-elevation-1: var(--md-sys-elevation-level1, 0 1px 3px rgba(0, 0, 0, 0.14));
+  --sq-elevation-2: var(--md-sys-elevation-level2, 0 2px 8px rgba(0, 0, 0, 0.16));
+  --sq-safe-top: env(safe-area-inset-top, 0px);
+  --sq-safe-right: env(safe-area-inset-right, 0px);
+  --sq-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sq-safe-left: env(safe-area-inset-left, 0px);
+
+  --sq-motion-duration-instant: 0ms;
+  --sq-motion-duration-fast: 120ms;
+  --sq-motion-duration-standard: 200ms;
+  --sq-motion-duration-emphasized: 320ms;
+  --sq-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --sq-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root,
+[data-actual-theme="light"] {
+  color-scheme: light;
+}
+
+[data-actual-theme="dark"] {
+  color-scheme: dark;
+  --sq-color-success: var(--sq-green-light, #72d6aa);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 0;
+  color: var(--sq-color-text);
+  background: var(--sq-color-canvas);
+  font-family: var(--sq-font-family);
+  font-size: 100%;
+  line-height: var(--sq-line-height-body);
+  text-size-adjust: 100%;
+  overflow-wrap: anywhere;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  font-family: inherit;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  color: var(--sq-color-text);
+  background: var(--sq-color-canvas);
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+.md3-button,
+.md3-dropdown-button,
+.sq-primary-control {
+  min-height: var(--sq-control-min-size);
+}
+
+.md3-icon-button,
+.premium-header-logo-btn,
+.premium-header-action-btn,
+.premium-header-user-btn,
+.bottom-sheet-close-btn,
+.md3-snackbar__close-button {
+  min-width: var(--sq-control-min-size);
+  min-height: var(--sq-control-min-size);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--sq-color-focus);
+  outline-offset: 2px;
+}
+
+.sq-icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--sq-control-min-size);
+  height: var(--sq-control-min-size);
+  min-width: var(--sq-control-min-size);
+  min-height: var(--sq-control-min-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--sq-control-radius);
+  color: var(--sq-color-text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: color var(--sq-motion-duration-fast) var(--sq-motion-easing-standard),
+    background-color var(--sq-motion-duration-fast) var(--sq-motion-easing-standard);
+}
+
+.sq-icon-button:hover {
+  color: var(--sq-color-action);
+  background: color-mix(in srgb, var(--sq-color-action) 10%, transparent);
+}
+
+.sq-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.sq-icon-button__icon {
+  display: inline-grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.sq-safe-area {
+  padding-top: var(--sq-safe-top);
+  padding-right: var(--sq-safe-right);
+  padding-bottom: var(--sq-safe-bottom);
+  padding-left: var(--sq-safe-left);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sq-motion-duration-fast: 0ms;
+    --sq-motion-duration-standard: 0ms;
+    --sq-motion-duration-emphasized: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .sq-icon-button,
+  .md3-button,
+  .md3-menu-item {
+    border: 1px solid ButtonText;
+  }
+}

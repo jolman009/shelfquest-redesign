@@ -1,0 +1,200 @@
+/* ============================================================
+   reader-redesign.css — "Core App" phase 4: CHROME-ONLY restyle
+   of the book Reader.
+
+   HARD RULE: nothing here touches the PDF.js / EPUB.js rendering
+   core (canvas/iframe/text-layer, zoom/scroll geometry, selection
+   anchoring). Only the surrounding chrome — overlays, top bar,
+   TTS/timer/notes live-state accents — is styled here.
+
+   The reader subsystem is --md-sys (Material 3) native, so this
+   stays in --md-sys tokens and reaches for --sq-* only for brand
+   accents (live/speaking/recording pulses). Imported by ReadBook.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   sqPulse — shared "live" keyframe (also defined in notes-redesign.css
+   for the Notes page, which doesn't load this file). Used by the TTS
+   "speaking", active-session, and voice-"recording" indicators.
+   ------------------------------------------------------------------ */
+@keyframes sqPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* soft ring pulse for active/live affordances */
+@keyframes sqPulseRing {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent); }
+  70% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-sys-color-primary) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--md-sys-color-primary) 0%, transparent); }
+}
+
+/* ==================================================================
+   A. Full-screen overlays (loading / error / not-found / file-missing)
+   Replaces raw Tailwind grays with a branded, tokenized surface.
+   ================================================================== */
+.sq-reader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(1100px 620px at 80% -10%, rgba(0, 119, 182, 0.28), transparent 60%),
+    radial-gradient(900px 620px at 10% 110%, rgba(124, 92, 255, 0.18), transparent 60%),
+    rgba(6, 12, 30, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.sq-reader-overlay-card {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  padding: 32px 28px;
+  border-radius: 24px;
+  background: var(--md-sys-color-surface, #1a1c1e);
+  color: var(--md-sys-color-on-surface, #e3e2e6);
+  border: 1px solid var(--md-sys-color-outline-variant, #44474e);
+  box-shadow: var(--md-sys-elevation-level3, 0 12px 32px rgba(0, 0, 0, 0.4));
+}
+
+.sq-reader-overlay-medallion {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  background: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent);
+}
+
+.sq-reader-overlay-medallion.is-error {
+  background: color-mix(in srgb, var(--md-sys-color-error) 18%, transparent);
+}
+.sq-reader-overlay-medallion.is-warn {
+  background: color-mix(in srgb, var(--sq-warning) 20%, transparent);
+}
+
+.sq-reader-overlay-title {
+  margin: 0 0 8px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface, #e3e2e6);
+}
+
+.sq-reader-overlay-text {
+  margin: 0 0 6px;
+  color: var(--md-sys-color-on-surface-variant, #c4c6cf);
+  font-size: 0.95rem;
+}
+
+.sq-reader-overlay-meta {
+  margin: 0 0 24px;
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 70%, transparent);
+}
+
+.sq-reader-overlay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sq-reader-btn {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.sq-reader-btn-primary {
+  color: #fff;
+  background: var(--sq-gradient-brand);
+  box-shadow: var(--md-sys-elevation-level1, 0 2px 8px rgba(0, 0, 0, 0.3));
+}
+.sq-reader-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--md-sys-elevation-level2, 0 6px 16px rgba(0, 0, 0, 0.35));
+}
+
+.sq-reader-btn-secondary {
+  color: var(--md-sys-color-on-surface, #e3e2e6);
+  background: transparent;
+  border-color: var(--md-sys-color-outline, #8e9099);
+}
+.sq-reader-btn-secondary:hover {
+  background: var(--md-sys-color-surface-container-high, #2b2b2b);
+}
+
+/* branded spinner for the loading overlay */
+.sq-reader-spinner {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  border: 4px solid color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent);
+  border-top-color: var(--sq-pacific-cyan, #00b4d8);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ==================================================================
+   B. Top-bar polish — .reader-topbar is already token-based in
+   library-md3.css; add depth + a brand accent without editing it.
+   ================================================================== */
+.reader-topbar {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 16px;
+  box-shadow: var(--md-sys-elevation-level2, 0 6px 16px rgba(0, 0, 0, 0.18));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.reader-topbar-btn {
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.reader-topbar-btn:hover:not(:disabled) { transform: translateY(-1px); }
+
+/* elapsed-minutes badge → brand accent + live pulse while running */
+.reader-topbar-badge {
+  background: var(--sq-gradient-brand) !important;
+  color: #fff !important;
+  animation: sqPulse 2s ease-in-out infinite;
+}
+
+/* ==================================================================
+   C + D. TTS "speaking" — unify the live indicator across the floating
+   TTS panel AND the in-toolbar TTS buttons (PDF/EPUB), without editing
+   the near-core pdf-reader.css / epub-reader.css. The .pdf-tts-active /
+   .epub-btn-active bg already comes from those files (with !important);
+   we only add the pulse animation on top.
+   ================================================================== */
+.tts-btn-primary.tts-speaking,
+.pdf-tts-active,
+.epub-tts-speaking {
+  animation: sqPulseRing 1.8s ease-out infinite;
+}
+
+/* ==================================================================
+   Live-state accents shared by reader chrome (session/recording).
+   Consumed via classes the components already emit or that this
+   phase adds.
+   ================================================================== */
+.sq-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sq-success, #1f8a5b);
+  animation: sqPulse 1.4s ease-in-out infinite;
+}

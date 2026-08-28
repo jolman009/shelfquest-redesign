@@ -1,0 +1,318 @@
+/* src/components/gamification/PointsHistory.css */
+
+.points-history-container {
+  background: var(--md-sys-color-surface-container);
+  border-radius: 16px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  overflow: hidden;
+  box-shadow: var(--md-sys-elevation-level1);
+  transition: box-shadow var(--md-sys-motion-duration-medium2, 300ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+  padding-bottom: 12px;
+}
+
+.points-history-container:hover {
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+.points-history-container.dark {
+  background: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline-variant);
+  padding-bottom: 16px;
+}
+
+.points-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.points-history-container.dark .points-history-header {
+  border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
+.points-history-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+.points-history-container.dark .points-history-title {
+  color: var(--md-sys-color-on-surface);
+}
+
+.refresh-button {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  opacity: 0.6;
+}
+
+.refresh-button:hover {
+  opacity: 1;
+  background: var(--md-sys-color-surface-variant);
+}
+
+.points-history-container.dark .refresh-button:hover {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.points-history-loading,
+.points-history-error,
+.points-history-empty {
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.points-history-error {
+  color: var(--md-sys-color-error);
+}
+
+.points-history-container.dark .points-history-error {
+  color: var(--md-sys-color-error);
+}
+
+.retry-button {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.retry-button:hover {
+  background: var(--md-sys-color-secondary);
+  transform: translateY(-1px);
+}
+
+.points-history-empty {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.points-history-container.dark .points-history-empty {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.points-history-list {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 12px 20px;
+}
+
+.points-history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.points-history-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.points-history-list::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+  border-radius: 3px;
+}
+
+.points-history-container.dark .points-history-list::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+}
+
+.points-history-date-group {
+  margin-bottom: 20px;
+}
+
+.points-history-date-group:last-child {
+  margin-bottom: 0;
+}
+
+.points-history-date-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+.points-history-container.dark .points-history-date-header {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.points-history-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.points-history-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--md-sys-color-surface-container-high);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.points-history-container.dark .points-history-item {
+  background: var(--md-sys-color-surface-container);
+}
+
+.points-history-item:hover {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+  transform: translateX(2px);
+}
+
+.points-history-container.dark .points-history-item:hover {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+}
+
+.points-history-item-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--md-sys-color-surface);
+  border-radius: 8px;
+}
+
+.points-history-container.dark .points-history-item-icon {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.points-history-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.points-history-item-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
+  margin-bottom: 2px;
+}
+
+.points-history-container.dark .points-history-item-label {
+  color: var(--md-sys-color-on-surface);
+}
+
+.points-history-item-time {
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.points-history-container.dark .points-history-item-time {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.points-history-item-points {
+  flex-shrink: 0;
+}
+
+.points-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-secondary) 100%);
+  color: var(--md-sys-color-on-primary);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 35%, transparent);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--md-sys-color-primary) 25%, transparent);
+  min-width: 44px;
+  text-align: center;
+}
+
+.points-badge:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--md-sys-color-primary) 35%, transparent);
+}
+
+.points-history-footer {
+  padding: 12px 20px 12px 20px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  text-align: right;
+  background: var(--md-sys-color-surface-container-low);
+
+}
+
+.points-history-container.dark .points-history-footer {
+  border-top-color: var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container);
+  border-radius: 12px;
+}
+
+.points-history-total {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--md-sys-color-primary);
+}
+
+.points-history-container.dark .points-history-total {
+  color: var(--md-sys-color-primary);
+}
+
+/* Loading shimmer animation */
+.loading-shimmer {
+  background: linear-gradient(90deg, var(--md-sys-color-surface-variant) 0%, var(--md-sys-color-surface-container-high) 50%, var(--md-sys-color-surface-variant) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+.points-history-container.dark .loading-shimmer {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent) 0%, color-mix(in srgb, var(--md-sys-color-primary) 50%, transparent) 50%, color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent) 100%);
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1080px) {
+  .points-history-list {
+    max-height: 300px;
+  }
+
+  .points-history-item {
+    padding: 10px;
+  }
+
+  .points-history-item-icon {
+    font-size: 20px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .points-history-item-label {
+    font-size: 13px;
+  }
+
+  .points-badge {
+    font-size: 12px;
+    padding: 3px 8px;
+  }
+}
+
+

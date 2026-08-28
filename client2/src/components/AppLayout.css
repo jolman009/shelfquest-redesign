@@ -1,0 +1,361 @@
+/* src/components/AppLayout.css - PREMIUM REDESIGN */
+
+/* ============================================================================
+   PREMIUM APP LAYOUT
+   ============================================================================ */
+
+.premium-app-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--app-nav-width, 280px) minmax(0, 1fr);
+  min-height: 100vh;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-background);
+  transition: grid-template-columns 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.premium-app-layout.nav-expanded {
+  --app-nav-width: 280px;
+}
+
+.premium-app-layout.nav-collapsed {
+  --app-nav-width: 92px;
+}
+
+/* Dark mode support for main app background */
+.premium-app-layout.dark {
+  background: var(--md-sys-color-background);
+}
+
+.premium-app-layout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, color-mix(in srgb, var(--md-sys-color-primary) 15%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--md-sys-color-tertiary) 15%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, color-mix(in srgb, var(--md-sys-color-secondary) 15%, transparent) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.premium-app-layout.reader-mode {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.premium-app-layout.reader-mode .navigation-pane {
+  display: none;
+}
+
+/* ============================================================================
+   NAVIGATION PANE
+   ============================================================================ */
+
+.navigation-pane {
+  position: relative;
+  width: var(--app-nav-width, 280px);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--md-sys-color-surface) 95%, transparent) 0%, color-mix(in srgb, var(--md-sys-color-surface) 90%, transparent) 100%);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 1px 0 0 rgba(255, 255, 255, 0.5);
+  padding: 0;
+  overflow: visible;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+}
+
+.navigation-pane[data-collapsed="true"] {
+  width: var(--app-nav-width, 92px);
+}
+
+.navigation-pane::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--md-sys-color-primary) 5%, transparent) 0%, color-mix(in srgb, var(--md-sys-color-secondary) 5%, transparent) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================================
+   PREMIUM HEADER — layout positioning only (visual styles in PremiumHeader.css)
+   ============================================================================ */
+
+.premium-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ============================================================================
+   CONTENT AREA
+   ============================================================================ */
+
+.content-area {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0; /* Critical: allows flex children to shrink below content size */
+  background: var(--md-sys-color-background);
+  overflow-x: hidden;
+  overflow-y: visible;
+  box-sizing: border-box;
+}
+
+/* Base state: Mobile-only elements start hidden, shown only on mobile */
+.mobile-only {
+  display: none;
+}
+
+/* Desktop (≥1081px): Explicitly hide mobile elements */
+@media (min-width: 1081px) {
+  .mobile-only {
+    display: none;
+  }
+
+  .md3-navigation-bar {
+    display: none;
+  }
+}
+
+.page-content {
+  flex: 1;
+  padding: 16px;
+  padding-top: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0; /* Critical: allows content to shrink properly */
+  overflow-x: hidden;
+  overflow-y: visible;
+  background: var(--md-sys-color-background);
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+/* Collapsed nav overrides */
+.navigation-pane[data-collapsed="true"] .md3-rail-title,
+.navigation-pane[data-collapsed="true"] .md3-rail-destination-label {
+  display: none;
+}
+
+.navigation-pane[data-collapsed="true"] .md3-rail-destination {
+  justify-content: center;
+  padding: 0;
+}
+
+.navigation-pane[data-collapsed="true"] .md3-navigation-rail {
+  padding: 16px 12px;
+}
+
+/* Library Filters Section */
+.filter-group {
+  margin-bottom: 12px;
+}
+
+/* Mobile styles - ONLY apply on screens 1080px and smaller */
+@media (max-width: 1080px) {
+  .premium-app-layout {
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--md-sys-color-background);
+  }
+
+  .premium-app-layout::before {
+    display: none;
+  }
+
+  .premium-app-layout:not(.reader-mode) .navigation-pane {
+    display: none;
+  }
+
+  .page-content {
+    padding: 4px;
+    padding-top: 4px;
+    padding-bottom: 16px;
+    min-height: calc(100vh - 64px - 80px);
+  }
+
+  .content-area {
+    margin: 0;
+  }
+
+  /* Show mobile-only elements on mobile screens */
+  .mobile-only {
+    display: block;
+  }
+
+  /* Ensure MD3 Navigation Bar is visible on mobile */
+  .md3-navigation-bar {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    z-index: 1000;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background-color: var(--md-sys-color-surface-container);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Navigation destinations container */
+  .md3-navigation-bar .md3-navigation-bar__destinations {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 8px;
+  }
+
+  /* Navigation items layout */
+  .md3-navigation-bar .md3-navigation-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    height: 100%;
+  }
+
+  /* Global Search FAB positioning */
+  div.mobile-only[style*="position: fixed"] {
+    bottom: 100px;
+  }
+
+  /* Hide desktop navigation rail on mobile */
+  .md3-navigation-rail {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================================
+   EXTRA SMALL SCREENS (< 480px)
+   ============================================================================ */
+
+@media (max-width: 480px) {
+  .page-content {
+    padding: 12px;
+    padding-bottom: 12px;
+  }
+
+  .md3-navigation-bar {
+    height: 72px;
+  }
+}
+
+/* ============================================================================
+   DARK MODE SUPPORT
+   ============================================================================ */
+
+.premium-app-layout.dark .navigation-pane {
+  background: var(--md-sys-color-surface-container);
+  border-right-color: var(--md-sys-color-outline-variant);
+}
+
+.premium-app-layout.dark .premium-header {
+  background-color: var(--md-sys-color-surface-container);
+  border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
+.premium-app-layout.dark .page-title {
+  background: linear-gradient(135deg, var(--md-sys-color-on-surface), var(--md-sys-color-on-surface-variant));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.premium-app-layout.dark .page-subtitle {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ============================================================================
+   MOBILE RESPONSIVE - Hide desktop navigation and header
+   ============================================================================ */
+
+@media (max-width: 1080px) {
+  /* Hide desktop sidebar navigation on mobile */
+  .premium-app-layout .navigation-pane {
+    display: none !important;
+  }
+
+  /* Hide desktop header on mobile */
+  .premium-app-layout .content-area > header {
+    display: none !important;
+  }
+
+  /* Adjust layout to single column on mobile */
+  .premium-app-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Add padding bottom for mobile navigation bar */
+  .premium-app-layout .page-content {
+    padding-bottom: 100px;
+  }
+
+  /* Hide footer on mobile (already have bottom nav) */
+  .premium-app-layout .content-area > footer {
+    display: none !important;
+  }
+}

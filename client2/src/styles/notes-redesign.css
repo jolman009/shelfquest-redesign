@@ -1,0 +1,299 @@
+/* ============================================================
+   notes-redesign.css — "Core App" phase 3 restyle of the Notes
+   hub (EnhancedNotesPage).
+
+   Same playbook as dashboard-redesign.css / library-redesign:
+   every rule is scoped under the NEW `.sq-notes` root class so it
+   cannot leak elsewhere, it is 100% --sq-* / --md-sys token driven
+   (light & dark swap for free), and it never edits the original
+   EnhancedNotesPage.css. Where the original uses `!important`
+   (e.g. .md3-notes-header) we win on specificity + !important via
+   the `.sq-notes` prefix rather than touching that file.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   Gradient welcome hero — replaces the washed-out header whose old
+   inline gradient referenced the (undefined) --brand-gradient-*
+   vars and fell back to a flat rgba() blue.
+   ------------------------------------------------------------------ */
+.sq-notes .md3-notes-header.sq-notes-hero {
+  background: var(--sq-gradient-hero) !important;
+  color: #fff;
+  border-radius: 28px !important;
+  padding: 30px 32px !important;
+  margin-bottom: 24px;
+  box-shadow: var(--md-sys-elevation-level3) !important;
+  overflow: hidden;
+}
+
+.sq-notes .sq-notes-hero .md3-notes-header-content {
+  gap: 20px;
+}
+
+/* --- top row: titles (left) + AI meter (right) --- */
+.sq-notes .sq-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.sq-notes .sq-hero-titles { text-align: left; }
+
+.sq-notes .sq-hero-title {
+  color: #fff;
+  font-size: 2.25rem;
+  margin: 0 0 6px 0;
+  line-height: 1.15;
+}
+
+.sq-notes .sq-hero-subtitle {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1rem;
+  max-width: 46ch;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------
+   AI usage meter (freemium) — wired from EntitlementsContext
+   ------------------------------------------------------------------ */
+.sq-notes .sq-ai-meter {
+  min-width: 220px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 16px;
+  padding: 12px 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sq-notes .sq-ai-pro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.sq-notes .sq-ai-quota-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.sq-notes .sq-ai-quota-head .sq-ai-count { font-variant-numeric: tabular-nums; }
+
+/* "working…" pill — the intended home for @keyframes sqPulse */
+.sq-notes .sq-ai-working {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.72rem;
+  font-weight: 600;
+  animation: sqPulse 1.4s ease-in-out infinite;
+}
+
+.sq-notes .sq-ai-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.sq-notes .sq-ai-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #fff;
+  transition: width 0.4s ease;
+}
+
+/* fill turns warning-gold as the free quota runs out */
+.sq-notes .sq-ai-bar-fill.is-low { background: var(--sq-warning); }
+
+.sq-notes .sq-ai-upgrade {
+  margin-top: 10px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--sq-marian-blue);
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sq-notes .sq-ai-upgrade:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+/* ------------------------------------------------------------------
+   Stat pills — real, computed metrics (never mock data)
+   ------------------------------------------------------------------ */
+.sq-notes .sq-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sq-notes .sq-hero-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 92px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.sq-notes .sq-hero-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sq-notes .sq-hero-stat-label {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ------------------------------------------------------------------
+   Actions row (search + New Note + Summarize + view toggle) — glass
+   treatment so the controls read on the gradient.
+   ------------------------------------------------------------------ */
+.sq-notes .sq-hero-actions {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+}
+
+/* New Note button already ships white via inline styles; give the
+   Summarize (MD3 filled) button a glass look on the gradient */
+.sq-notes .sq-hero-actions .md3-button--filled {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.sq-notes .sq-hero-actions .md3-button--filled:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* ------------------------------------------------------------------
+   Segmented view toggle — replaces the four inline-styled divs with
+   accessible <button>s.
+   ------------------------------------------------------------------ */
+.sq-notes .sq-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sq-notes .sq-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sq-notes .sq-seg-btn:hover { color: #fff; }
+
+.sq-notes .sq-seg-btn.is-active {
+  background: #fff;
+  color: var(--sq-marian-blue);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.sq-notes .sq-seg-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Filter chip row
+   ------------------------------------------------------------------ */
+.sq-notes .sq-hero-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ------------------------------------------------------------------
+   Note cards — fix the broken ::before accent (dead --brand-gradient
+   vars → real --sq-gradient-hero) and warm up the surface.
+   ------------------------------------------------------------------ */
+.sq-notes .md3-note-card {
+  border-radius: 20px !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+}
+
+.sq-notes .md3-note-card::before {
+  background: var(--sq-gradient-hero);
+  height: 4px;
+}
+
+.sq-notes .md3-note-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--md-sys-elevation-level3);
+}
+
+.sq-notes .md3-note-title { color: var(--md-sys-color-on-surface); }
+
+/* ------------------------------------------------------------------
+   Visualization view containers (timeline / cloud / stats)
+   ------------------------------------------------------------------ */
+.sq-notes .md3-view-container,
+.sq-notes .md3-top-tags-card,
+.sq-notes .md3-tag-filter-card {
+  border-radius: 20px !important;
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+/* ------------------------------------------------------------------
+   sqPulse — net-new keyframe the handoff flagged as missing. Used by
+   the AI "working…" pill above; Reader phase 4 can reuse it.
+   ------------------------------------------------------------------ */
+@keyframes sqPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* ------------------------------------------------------------------
+   Responsive — collapse the hero top row on narrow viewports.
+   ------------------------------------------------------------------ */
+@media (max-width: 1080px) {
+  .sq-notes .sq-hero-top { flex-direction: column; }
+  .sq-notes .sq-ai-meter { width: 100%; }
+  .sq-notes .sq-hero-actions { flex-direction: column; align-items: stretch; }
+  .sq-notes .sq-seg { justify-content: center; flex-wrap: wrap; }
+}

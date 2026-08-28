@@ -1,0 +1,364 @@
+/**
+ * Custom Material Design 3 Color Palette
+ *
+ * Key Colors:
+ * - Primary: Marian Blue (#023e8a)
+ * - Secondary: Honolulu Blue (#0077b6)
+ * - Tertiary: Pacific Cyan (#00b4d8)
+ * - Neutral: Federal Blue (#03045e)
+ *
+ * This file defines all system color tokens for automatic light/dark mode switching.
+ */
+
+/* -------------------------------------------------- */
+/* ☀️ LIGHT THEME (Default) */
+/* -------------------------------------------------- */
+:root,
+[data-theme="light"],
+.light {
+  /* Brand aliases (exact palette) */
+  --brand-primary: #023e8a;   /* Marian Blue */
+  --brand-secondary: #0077b6; /* Honolulu Blue */
+  --brand-tertiary: #00b4d8;  /* Pacific Cyan */
+  --brand-neutral: #03045e;   /* Federal Blue */
+  /* Primary Tonal Palette */
+  --md-sys-color-primary: var(--brand-primary);
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #CDE6FF;
+  --md-sys-color-on-primary-container: #001B34;
+
+  /* Secondary Tonal Palette */
+  --md-sys-color-secondary: var(--brand-secondary);
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #CCE5FF;
+  --md-sys-color-on-secondary-container: #001E32;
+
+  /* Tertiary Tonal Palette */
+  --md-sys-color-tertiary: var(--brand-tertiary);
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #BFE9FF;
+  --md-sys-color-on-tertiary-container: #001F2B;
+
+  /* Error Tonal Palette */
+  --md-sys-color-error: #BA1A1A;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #FFDAD6;
+  --md-sys-color-on-error-container: #410002;
+
+  /* Neutral & Surface Palette (lightly brand‑tinted, not pure white) */
+  --md-sys-color-background: #F5F8FF; /* soft blue-tinted neutral */
+  --md-sys-color-on-background: #1A1C28;
+  --md-sys-color-surface: #F6F8FF;
+  --md-sys-color-on-surface: #1A1C28;
+  --md-sys-color-surface-variant: #E0E2EC;
+  --md-sys-color-on-surface-variant: #434752;
+  --md-sys-color-outline: #777680;
+  /* Keep outline-variant for existing uses */
+  --md-sys-color-outline-variant: #C3C7CF;
+
+  /* Surface Container Roles (Elevation equivalents) */
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #F6F7FF;
+  --md-sys-color-surface-container: #F1F2FF;
+  --md-sys-color-surface-container-high: #EBEBFF;
+  --md-sys-color-surface-container-highest: #E7E7FF;
+}
+
+/* -------------------------------------------------- */
+/* 🌙 DARK THEME (Overrides based on user preference) */
+/* -------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Brand aliases available in dark too */
+    --brand-primary: #023e8a;
+    --brand-secondary: #0077b6;
+    --brand-tertiary: #00b4d8;
+    --brand-neutral: #03045e;
+    /* Primary Tonal Palette */
+    --md-sys-color-primary: color-mix(in srgb, var(--brand-primary) 45%, #9ECFFF);
+    --md-sys-color-on-primary: #003258;
+    --md-sys-color-primary-container: #00487D;
+    --md-sys-color-on-primary-container: #CDE6FF;
+
+    /* Secondary Tonal Palette */
+    --md-sys-color-secondary: color-mix(in srgb, var(--brand-secondary) 45%, #74D2FF);
+    --md-sys-color-on-secondary: #003651;
+    --md-sys-color-secondary-container: #004D74;
+    --md-sys-color-on-secondary-container: #CCE5FF;
+
+    /* Tertiary Tonal Palette */
+    --md-sys-color-tertiary: color-mix(in srgb, var(--brand-tertiary) 55%, #5FDBFF);
+    --md-sys-color-on-tertiary: #003643;
+    --md-sys-color-tertiary-container: #004D60;
+    --md-sys-color-on-tertiary-container: #BFE9FF;
+
+    /* Error Tonal Palette */
+    --md-sys-color-error: #FFB4AB;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000A;
+    --md-sys-color-on-error-container: #FFDAD6;
+
+    /* Neutral & Surface Palette */
+    --md-sys-color-background: #0A0A16;
+    --md-sys-color-on-background: #E4E2F3;
+    --md-sys-color-surface: #0A0A16;
+    --md-sys-color-on-surface: #E4E2F3;
+    --md-sys-color-surface-variant: #434752;
+    --md-sys-color-on-surface-variant: #C3C6D0;
+    --md-sys-color-outline: #8D91A1;
+    /* Keep outline-variant for existing uses */
+    --md-sys-color-outline-variant: #434752;
+
+    /* Surface Container Roles (Your Charcoal Gray Container is here) */
+    --md-sys-color-surface-container-lowest: #050510;
+    --md-sys-color-surface-container-low: #0D0D19;
+    --md-sys-color-surface-container: #151624;
+    --md-sys-color-surface-container-high: #191C28; /* <-- Your Charcoal Gray */
+    --md-sys-color-surface-container-highest: #20232F;
+  }
+}
+
+/* Also support explicit dark theme selectors used in the app */
+[data-theme="dark"],
+.dark {
+  /* Primary Tonal Palette */
+  --md-sys-color-primary: #9ECFFF;
+  --md-sys-color-on-primary: #003258;
+  --md-sys-color-primary-container: #00487D;
+  --md-sys-color-on-primary-container: #CDE6FF;
+
+  /* Secondary Tonal Palette */
+  --md-sys-color-secondary: #74D2FF;
+  --md-sys-color-on-secondary: #003651;
+  --md-sys-color-secondary-container: #004D74;
+  --md-sys-color-on-secondary-container: #CCE5FF;
+
+  /* Tertiary Tonal Palette */
+  --md-sys-color-tertiary: #5FDBFF;
+  --md-sys-color-on-tertiary: #003643;
+  --md-sys-color-tertiary-container: #004D60;
+  --md-sys-color-on-tertiary-container: #BFE9FF;
+
+  /* Error Tonal Palette */
+  --md-sys-color-error: #FFB4AB;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000A;
+  --md-sys-color-on-error-container: #FFDAD6;
+
+  /* Neutral & Surface Palette */
+  --md-sys-color-background: #0A0A16;
+  --md-sys-color-on-background: #E4E2F3;
+  --md-sys-color-surface: #0A0A16;
+  --md-sys-color-on-surface: #E4E2F3;
+  --md-sys-color-surface-variant: #434752;
+  --md-sys-color-on-surface-variant: #C3C6D0;
+  --md-sys-color-outline: #8D91A1;
+  --md-sys-color-outline-variant: #434752;
+
+  /* Surface Container Roles */
+  --md-sys-color-surface-container-lowest: #050510;
+  --md-sys-color-surface-container-low: #0D0D19;
+  --md-sys-color-surface-container: #151624;
+  --md-sys-color-surface-container-high: #191C28;
+  --md-sys-color-surface-container-highest: #20232F;
+}
+
+/* ===== COMPONENT SPECIFIC TOKENS ===== */
+:root {
+  /* Typography */
+  --md-sys-typescale-display-large-font-family: 'Inter', 'Google Sans', system-ui, sans-serif;
+  --md-sys-typescale-display-large-font-weight: 400;
+  --md-sys-typescale-display-large-font-size: 3.5rem;
+  --md-sys-typescale-display-large-line-height: 4rem;
+
+  --md-sys-typescale-headline-large-font-family: 'Inter', 'Google Sans', system-ui, sans-serif;
+  --md-sys-typescale-headline-large-font-weight: 400;
+  --md-sys-typescale-headline-large-font-size: 2rem;
+  --md-sys-typescale-headline-large-line-height: 2.5rem;
+
+  --md-sys-typescale-title-large-font-family: 'Inter', 'Google Sans', system-ui, sans-serif;
+  --md-sys-typescale-title-large-font-weight: 400;
+  --md-sys-typescale-title-large-font-size: 1.375rem;
+  --md-sys-typescale-title-large-line-height: 1.75rem;
+
+  --md-sys-typescale-title-medium-font-family: 'Inter', 'Google Sans', system-ui, sans-serif;
+  --md-sys-typescale-title-medium-font-weight: 500;
+  --md-sys-typescale-title-medium-font-size: 1rem;
+  --md-sys-typescale-title-medium-line-height: 1.5rem;
+
+  --md-sys-typescale-body-large-font-family: 'Inter', system-ui, sans-serif;
+  --md-sys-typescale-body-large-font-weight: 400;
+  --md-sys-typescale-body-large-font-size: 1rem;
+  --md-sys-typescale-body-large-line-height: 1.5rem;
+
+  --md-sys-typescale-body-medium-font-family: 'Inter', system-ui, sans-serif;
+  --md-sys-typescale-body-medium-font-weight: 400;
+  --md-sys-typescale-body-medium-font-size: 0.875rem;
+  --md-sys-typescale-body-medium-line-height: 1.25rem;
+
+  --md-sys-typescale-label-large-font-family: 'Inter', system-ui, sans-serif;
+  --md-sys-typescale-label-large-font-weight: 500;
+  --md-sys-typescale-label-large-font-size: 0.875rem;
+  --md-sys-typescale-label-large-line-height: 1.25rem;
+
+  /* Shape */
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+
+  /* Elevation */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-level2: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-level3: 0px 1px 3px 0px rgba(0, 0, 0, 0.3), 0px 4px 8px 3px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-level4: 0px 2px 3px 0px rgba(0, 0, 0, 0.3), 0px 6px 10px 4px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-level5: 0px 4px 4px 0px rgba(0, 0, 0, 0.3), 0px 8px 12px 6px rgba(0, 0, 0, 0.15);
+
+  /* Spacing */
+  --md-sys-spacing-1: 4px;
+  --md-sys-spacing-2: 8px;
+  --md-sys-spacing-3: 12px;
+  --md-sys-spacing-4: 16px;
+  --md-sys-spacing-5: 20px;
+  --md-sys-spacing-6: 24px;
+  --md-sys-spacing-8: 32px;
+  --md-sys-spacing-10: 40px;
+  --md-sys-spacing-12: 48px;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.md3-surface {
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+.md3-surface-container {
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+
+.md3-surface-container-high {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+
+.md3-primary {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.md3-primary-container {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.md3-secondary-container {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.md3-error-container {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+/* Typography utility classes */
+.md3-display-large {
+  font-family: var(--md-sys-typescale-display-large-font-family);
+  font-weight: var(--md-sys-typescale-display-large-font-weight);
+  font-size: var(--md-sys-typescale-display-large-font-size);
+  line-height: var(--md-sys-typescale-display-large-line-height);
+}
+
+.md3-headline-large {
+  font-family: var(--md-sys-typescale-headline-large-font-family);
+  font-weight: var(--md-sys-typescale-headline-large-font-weight);
+  font-size: var(--md-sys-typescale-headline-large-font-size);
+  line-height: var(--md-sys-typescale-headline-large-line-height);
+}
+
+.md3-title-large {
+  font-family: var(--md-sys-typescale-title-large-font-family);
+  font-weight: var(--md-sys-typescale-title-large-font-weight);
+  font-size: var(--md-sys-typescale-title-large-font-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+}
+
+.md3-title-medium {
+  font-family: var(--md-sys-typescale-title-medium-font-family);
+  font-weight: var(--md-sys-typescale-title-medium-font-weight);
+  font-size: var(--md-sys-typescale-title-medium-font-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+}
+
+.md3-body-large {
+  font-family: var(--md-sys-typescale-body-large-font-family);
+  font-weight: var(--md-sys-typescale-body-large-font-weight);
+  font-size: var(--md-sys-typescale-body-large-font-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+}
+
+.md3-body-medium {
+  font-family: var(--md-sys-typescale-body-medium-font-family);
+  font-weight: var(--md-sys-typescale-body-medium-font-weight);
+  font-size: var(--md-sys-typescale-body-medium-font-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+
+.md3-label-large {
+  font-family: var(--md-sys-typescale-label-large-font-family);
+  font-weight: var(--md-sys-typescale-label-large-font-weight);
+  font-size: var(--md-sys-typescale-label-large-font-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+}
+
+/* Text color utilities */
+.md3-on-surface {
+  color: var(--md-sys-color-on-surface);
+}
+
+.md3-on-surface-variant {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.md3-primary-text {
+  color: var(--md-sys-color-primary);
+}
+
+.md3-error-text {
+  color: var(--md-sys-color-error);
+}
+
+/* Shape utilities */
+.md3-rounded-small {
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.md3-rounded-medium {
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.md3-rounded-large {
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.md3-rounded-extra-large {
+  border-radius: var(--md-sys-shape-corner-extra-large);
+}
+
+/* Elevation utilities */
+.md3-elevation-1 {
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+.md3-elevation-2 {
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+.md3-elevation-3 {
+  box-shadow: var(--md-sys-elevation-level3);
+}
+
+

@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "es6"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": false,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./client2/src/*"],
+      "@components/*": ["./client2/src/components/*"]
+    },
+    "typeRoots": []
+  },
+  "include": [
+    "client2/src/**/*"
+, "docs/landing/LandingPage.jsx"  ],
+  "exclude": [
+    "node_modules",
+    "build",
+    "dist"
+  ]
+}

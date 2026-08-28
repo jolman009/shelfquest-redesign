@@ -1,0 +1,152 @@
+{
+  "id": "shelfquest-pwa",
+  "name": "ShelfQuest",
+  "short_name": "ShelfQuest",
+  "description": "ShelfQuest - Your digital library companion for managing books with reading tracking and annotations",
+  "start_url": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay"],
+  "background_color": "#fff7fe",
+  "theme_color": "#24A8E0",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["books", "education", "productivity"],
+  "protocol_handlers": [
+    {
+      "protocol": "web+shelfquest",
+      "url": "/book?id=%s"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icon-16.png",
+      "sizes": "16x16",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Library",
+      "short_name": "Library",
+      "description": "Browse your book collection",
+      "url": "/library",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Upload Book",
+      "short_name": "Upload",
+      "description": "Add a new book to your library",
+      "url": "/upload",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your reading dashboard",
+      "url": "/dashboard",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-dashboard.png",
+      "sizes": "1877x865",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "ShelfQuest Dashboard - Track your reading progress and stats"
+    },
+    {
+      "src": "/screenshot-library.png",
+      "sizes": "1850x879",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Browse Your Book Library - Manage your personal collection"
+    },
+    {
+      "src": "/screenshot-reading.png",
+      "sizes": "1853x878",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Reading Sessions - Continue where you left off"
+    },
+    {
+      "src": "/screenshot-statistics.png",
+      "sizes": "1855x849",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Reading Statistics - Analyze your reading habits and achievements"
+    },
+    {
+      "src": "/screenshot-notes.png",
+      "sizes": "1885x891",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Notes Hub - Organize your reading notes and highlights"
+    },
+    {
+      "src": "/screenshot-mentor.png",
+      "sizes": "1833x871",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "AI Reading Mentor - Get personalized insights and recommendations"
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": []
+}

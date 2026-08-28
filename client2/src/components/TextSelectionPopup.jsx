@@ -1,0 +1,453 @@
+// src/components/TextSelectionPopup.jsx
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { Copy, StickyNote, Volume2, Languages, Sparkles, Loader2, RotateCcw, ShieldCheck, ThumbsDown, ThumbsUp, X } from 'lucide-react';
+import { translatePassage, simplifyPassage } from '../api/translatorApi';
+import analyticsService from '../services/analytics';
+import { classifyAiError, insufficientContextState } from '../utils/aiPresentation';
+import '../styles/text-selection-popup.css';
+
+const TARGET_LANGUAGES = [
+  'Spanish', 'French', 'German', 'Portuguese', 'Chinese',
+  'Japanese', 'Korean', 'Arabic', 'Hindi', 'Russian',
+  'Italian', 'Dutch', 'Turkish', 'Vietnamese', 'Polish'
+];
+
+const SIMPLIFY_LEVELS = [
+  { value: 'easy', label: 'Easy' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'advanced', label: 'Plain' },
+];
+
+const LANG_STORAGE_KEY = 'shelfquest_translate_lang';
+const LEVEL_STORAGE_KEY = 'shelfquest_simplify_level';
+
+export default function TextSelectionPopup({ containerRef, onAddToNotes, onReadAloud, bookContext }) {
+  const [visible, setVisible] = useState(false);
+  const [position, setPosition] = useState({ top: 0, left: 0 });
+  const [selectedText, setSelectedText] = useState('');
+  const [copied, setCopied] = useState(false);
+  const popupRef = useRef(null);
+  const dismissTimer = useRef(null);
+
+  // AI panel state
+  const [aiMode, setAiMode] = useState(null); // null | 'translate' | 'simplify'
+  const [aiResult, setAiResult] = useState(null);
+  const [aiDraft, setAiDraft] = useState('');
+  const [initialAiDraft, setInitialAiDraft] = useState('');
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState(null);
+  const [aiFeedback, setAiFeedback] = useState(null);
+  const [targetLanguage, setTargetLanguage] = useState(
+    () => localStorage.getItem(LANG_STORAGE_KEY) || 'Spanish'
+  );
+  const [simplifyLevel, setSimplifyLevel] = useState(
+    () => localStorage.getItem(LEVEL_STORAGE_KEY) || 'easy'
+  );
+
+  const resetAiPanel = useCallback(() => {
+    setAiMode(null);
+    setAiResult(null);
+    setAiDraft('');
+    setInitialAiDraft('');
+    setAiLoading(false);
+    setAiError(null);
+    setAiFeedback(null);
+  }, []);
+
+  const updatePopup = useCallback(() => {
+    const selection = window.getSelection();
+    if (!selection || selection.isCollapsed || !selection.toString().trim()) {
+      dismissTimer.current = setTimeout(() => {
+        setVisible(false);
+        resetAiPanel();
+      }, 150);
+      return;
+    }
+
+    if (containerRef?.current) {
+      const anchorNode = selection.anchorNode;
+      if (!containerRef.current.contains(anchorNode)) {
+        setVisible(false);
+        resetAiPanel();
+        return;
+      }
+    }
+
+    const text = selection.toString().trim();
+    if (!text) return;
+
+    try {
+      const range = selection.getRangeAt(0);
+      const rect = range.getBoundingClientRect();
+
+      const popupHeight = 44;
+      const gap = 8;
+      let top = rect.top - popupHeight - gap + window.scrollY;
+      let left = rect.left + rect.width / 2 + window.scrollX;
+
+      if (rect.top < popupHeight + gap + 10) {
+        top = rect.bottom + gap + window.scrollY;
+      }
+
+      const popupWidth = 280;
+      left = Math.max(popupWidth / 2 + 8, Math.min(left, window.innerWidth - popupWidth / 2 - 8));
+
+      if (dismissTimer.current) {
+        clearTimeout(dismissTimer.current);
+        dismissTimer.current = null;
+      }
+
+      setSelectedText(text);
+      setPosition({ top, left });
+      setVisible(true);
+      setCopied(false);
+    } catch {
+      // getRangeAt can throw if selection is in an unusual state
+    }
+  }, [containerRef, resetAiPanel]);
+
+  useEffect(() => {
+    const onMouseUp = () => setTimeout(updatePopup, 10);
+    const onTouchEnd = () => setTimeout(updatePopup, 200);
+    const onSelectionChange = () => {
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed) {
+        dismissTimer.current = setTimeout(() => {
+          setVisible(false);
+          resetAiPanel();
+        }, 150);
+      }
+    };
+
+    document.addEventListener('mouseup', onMouseUp);
+    document.addEventListener('touchend', onTouchEnd);
+    document.addEventListener('selectionchange', onSelectionChange);
+
+    return () => {
+      document.removeEventListener('mouseup', onMouseUp);
+      document.removeEventListener('touchend', onTouchEnd);
+      document.removeEventListener('selectionchange', onSelectionChange);
+      if (dismissTimer.current) clearTimeout(dismissTimer.current);
+    };
+  }, [updatePopup, resetAiPanel]);
+
+  const handleCopy = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(selectedText);
+      setCopied(true);
+      setTimeout(() => {
+        setVisible(false);
+        resetAiPanel();
+        window.getSelection()?.removeAllRanges();
+      }, 800);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = selectedText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      setCopied(true);
+      setTimeout(() => {
+        setVisible(false);
+        resetAiPanel();
+      }, 800);
+    }
+  }, [selectedText, resetAiPanel]);
+
+  const handleAddToNotes = useCallback(() => {
+    if (onAddToNotes) onAddToNotes(selectedText);
+    setVisible(false);
+    resetAiPanel();
+    window.getSelection()?.removeAllRanges();
+  }, [selectedText, onAddToNotes, resetAiPanel]);
+
+  const handleReadAloud = useCallback(() => {
+    if (onReadAloud) onReadAloud(selectedText);
+    setVisible(false);
+    resetAiPanel();
+    window.getSelection()?.removeAllRanges();
+  }, [selectedText, onReadAloud, resetAiPanel]);
+
+  // --- AI actions ---
+
+  const doTranslate = useCallback(async (lang) => {
+    if (selectedText.trim().length < 10) {
+      setAiError(insufficientContextState(10));
+      return;
+    }
+    setAiLoading(true);
+    setAiError(null);
+    setAiResult(null);
+    try {
+      const result = await translatePassage({
+        text: selectedText,
+        targetLanguage: lang,
+        bookTitle: bookContext?.title,
+        bookId: bookContext?.id,
+      });
+      setAiResult(result);
+      const next = String(result?.translatedText || '').trim();
+      setAiDraft(next);
+      setInitialAiDraft(next);
+      analyticsService.trackEvent('ai_output_generated', { category: 'core_funnel', source: 'reader_selection', ai_action: 'translate', context_type: 'selected_passage', output_type: 'translation' });
+    } catch (err) {
+      setAiError(classifyAiError(err));
+    } finally {
+      setAiLoading(false);
+    }
+  }, [selectedText, bookContext]);
+
+  const doSimplify = useCallback(async (level) => {
+    if (selectedText.trim().length < 10) {
+      setAiError(insufficientContextState(10));
+      return;
+    }
+    setAiLoading(true);
+    setAiError(null);
+    setAiResult(null);
+    try {
+      const result = await simplifyPassage({
+        text: selectedText,
+        level,
+        bookTitle: bookContext?.title,
+        bookId: bookContext?.id,
+      });
+      setAiResult(result);
+      const next = String(result?.simplifiedText || '').trim();
+      setAiDraft(next);
+      setInitialAiDraft(next);
+      analyticsService.trackEvent('ai_output_generated', { category: 'core_funnel', source: 'reader_selection', ai_action: 'simplify', context_type: 'selected_passage', output_type: 'simplified_passage' });
+    } catch (err) {
+      setAiError(classifyAiError(err));
+    } finally {
+      setAiLoading(false);
+    }
+  }, [selectedText, bookContext]);
+
+  const handleTranslateClick = useCallback(() => {
+    if (aiMode === 'translate') {
+      resetAiPanel();
+      return;
+    }
+    setAiMode('translate');
+    setAiResult(null);
+    setAiError(null);
+    doTranslate(targetLanguage);
+  }, [aiMode, targetLanguage, doTranslate, resetAiPanel]);
+
+  const handleSimplifyClick = useCallback(() => {
+    if (aiMode === 'simplify') {
+      resetAiPanel();
+      return;
+    }
+    setAiMode('simplify');
+    setAiResult(null);
+    setAiError(null);
+    doSimplify(simplifyLevel);
+  }, [aiMode, simplifyLevel, doSimplify, resetAiPanel]);
+
+  const handleLanguageChange = useCallback((lang) => {
+    setTargetLanguage(lang);
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+    doTranslate(lang);
+  }, [doTranslate]);
+
+  const handleLevelChange = useCallback((level) => {
+    setSimplifyLevel(level);
+    localStorage.setItem(LEVEL_STORAGE_KEY, level);
+    doSimplify(level);
+  }, [doSimplify]);
+
+  const handleCopyResult = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(aiDraft);
+    } catch {
+      // Fallback
+    }
+  }, [aiDraft]);
+
+  const handleSaveResultToNotes = useCallback(() => {
+    if (!onAddToNotes || !aiDraft.trim()) return;
+    const original = `> ${selectedText.replace(/\n/g, '\n> ')}`;
+    let formatted;
+    if (aiMode === 'translate') {
+      formatted = `${original}\n\n**Translation (${targetLanguage}):**\n${aiDraft}`;
+    } else {
+      formatted = `${original}\n\n**Simplified (${simplifyLevel}):**\n${aiDraft}`;
+    }
+    onAddToNotes(formatted);
+    analyticsService.trackEvent(aiDraft !== initialAiDraft ? 'ai_output_edited' : 'ai_output_saved', {
+      category: 'core_funnel', source: 'reader_selection', ai_action: aiMode, context_type: 'selected_passage', save_target: 'note_draft', was_edited: aiDraft !== initialAiDraft,
+    });
+    setVisible(false);
+    resetAiPanel();
+    window.getSelection()?.removeAllRanges();
+  }, [aiDraft, initialAiDraft, aiMode, selectedText, targetLanguage, simplifyLevel, onAddToNotes, resetAiPanel]);
+
+  const regenerate = useCallback(() => {
+    if (aiMode === 'translate') doTranslate(targetLanguage);
+    else doSimplify(simplifyLevel);
+  }, [aiMode, doSimplify, doTranslate, simplifyLevel, targetLanguage]);
+
+  const submitFeedback = useCallback((value) => {
+    setAiFeedback(value);
+    analyticsService.trackEvent('ai_feedback_submitted', { category: 'core_funnel', source: 'reader_selection', ai_action: aiMode, context_type: 'selected_passage', feedback_value: value });
+  }, [aiMode]);
+
+  if (!visible) return null;
+
+  const isExpanded = aiMode !== null;
+
+  return createPortal(
+    <div
+      ref={popupRef}
+      className={`text-selection-popup ${isExpanded ? 'text-selection-expanded' : ''}`}
+      role="presentation"
+      style={{
+        top: `${position.top}px`,
+        left: `${position.left}px`,
+      }}
+      onMouseDown={(e) => e.preventDefault()}
+    >
+      {/* Toolbar row */}
+      <div className="text-selection-toolbar">
+        <button className="text-selection-btn" onClick={handleCopy} title="Copy">
+          <Copy size={16} />
+          <span>{copied ? 'Copied!' : 'Copy'}</span>
+        </button>
+
+        <div className="text-selection-divider" />
+
+        <button className="text-selection-btn" onClick={handleAddToNotes} title="Add to Notes">
+          <StickyNote size={16} />
+          <span>Note</span>
+        </button>
+
+        <div className="text-selection-divider" />
+
+        <button className="text-selection-btn" onClick={handleReadAloud} title="Read Aloud">
+          <Volume2 size={16} />
+          <span>Read</span>
+        </button>
+
+        <div className="text-selection-divider" />
+
+        <button
+          className={`text-selection-btn ${aiMode === 'translate' ? 'text-selection-btn-active' : ''}`}
+          onClick={handleTranslateClick}
+          title="Translate"
+        >
+          <Languages size={16} />
+          <span>Translate</span>
+        </button>
+
+        <div className="text-selection-divider" />
+
+        <button
+          className={`text-selection-btn ${aiMode === 'simplify' ? 'text-selection-btn-active' : ''}`}
+          onClick={handleSimplifyClick}
+          title="Simplify"
+        >
+          <Sparkles size={16} />
+          <span>Simplify</span>
+        </button>
+      </div>
+
+      {/* Expanded AI panel */}
+      {isExpanded && (
+        <div className="text-selection-ai-panel">
+          <div className="text-selection-ai-provenance">
+            <strong>Source: {bookContext?.title ? `${bookContext.title} · selected passage` : `Selected passage · ${selectedText.length} characters`}</strong>
+            <span><ShieldCheck size={14} /> Only the selected passage is sent. The book is never changed.</span>
+          </div>
+          {/* Controls row */}
+          <div className="text-selection-ai-controls">
+            {aiMode === 'translate' && (
+              <select
+                className="text-selection-lang-picker"
+                value={targetLanguage}
+                onChange={(e) => handleLanguageChange(e.target.value)}
+              >
+                {TARGET_LANGUAGES.map((lang) => (
+                  <option key={lang} value={lang}>{lang}</option>
+                ))}
+              </select>
+            )}
+            {aiMode === 'simplify' && (
+              <div className="text-selection-level-toggle">
+                {SIMPLIFY_LEVELS.map(({ value, label }) => (
+                  <button
+                    key={value}
+                    className={`text-selection-level-btn ${simplifyLevel === value ? 'active' : ''}`}
+                    onClick={() => handleLevelChange(value)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <button className="text-selection-close-btn" onClick={resetAiPanel} title="Close">
+              <X size={14} />
+            </button>
+          </div>
+
+          {/* Result area */}
+          <div className="text-selection-result-area">
+            {aiLoading && (
+              <div className="text-selection-loading">
+                <Loader2 size={18} className="text-selection-spinner" />
+                <span>{aiMode === 'translate' ? 'Translating…' : 'Simplifying…'}</span>
+              </div>
+            )}
+            {aiError && (
+              <div className="text-selection-error"><strong>{aiError.type === 'quota' ? 'AI limit reached' : aiError.type === 'insufficient' ? 'More context needed' : 'AI unavailable'}</strong><span>{aiError.message}</span></div>
+            )}
+            {!aiLoading && !aiError && aiResult && (
+              <>
+                <label className="text-selection-result-label" htmlFor="text-selection-ai-draft">AI draft — edit before adding to notes</label>
+                <textarea id="text-selection-ai-draft" className="text-selection-result-text" rows={5} value={aiDraft} onChange={(event) => setAiDraft(event.target.value)} />
+                {aiResult.keyTerms?.length > 0 && (
+                  <div className="text-selection-key-terms">
+                    {aiResult.keyTerms.map((t, i) => (
+                      <span key={i} className="text-selection-term">
+                        <strong>{t.original}</strong> → {t.simplified}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {aiResult.sourceLanguage && aiMode === 'translate' && (
+                  <div className="text-selection-meta">
+                    Detected: {aiResult.sourceLanguage}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Actions row */}
+          {!aiLoading && aiResult && !aiError && (
+            <div className="text-selection-ai-actions">
+              <button className="text-selection-ai-action-btn" onClick={resetAiPanel}><X size={14} /> Reject</button>
+              <button className="text-selection-ai-action-btn" onClick={regenerate}><RotateCcw size={14} /> Regenerate</button>
+              <button className="text-selection-ai-action-btn" onClick={handleCopyResult}><Copy size={14} /> Copy</button>
+              <button className="text-selection-ai-action-btn primary" onClick={handleSaveResultToNotes}>
+                <StickyNote size={14} />
+                Add to note draft
+              </button>
+              <div className="text-selection-ai-feedback" role="group" aria-label="Was this AI output helpful?">
+                <span>Helpful?</span>
+                <button type="button" aria-label="Helpful" aria-pressed={aiFeedback === 'helpful'} onClick={() => submitFeedback('helpful')}><ThumbsUp size={14} /></button>
+                <button type="button" aria-label="Not helpful" aria-pressed={aiFeedback === 'not_helpful'} onClick={() => submitFeedback('not_helpful')}><ThumbsDown size={14} /></button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>,
+    document.body
+  );
+}

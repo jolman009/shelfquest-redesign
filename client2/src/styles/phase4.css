@@ -1,0 +1,155 @@
+/* Phase 4 progress and trustworthy AI surfaces. Legacy reward pages remain behind progress_ai_v2. */
+.phase4-progress {
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 42px 0 96px;
+  color: var(--md-sys-color-on-surface);
+}
+
+.phase4-page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.phase4-eyebrow {
+  margin: 0 0 7px;
+  color: var(--md-sys-color-primary);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.phase4-page-heading h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 4rem); line-height: .98; letter-spacing: -.045em; }
+.phase4-page-heading > div:first-child > p:last-child { margin: 14px 0 0; color: var(--md-sys-color-on-surface-variant); }
+.phase4-motivation-control { display: grid; gap: 7px; min-width: 260px; }
+.phase4-motivation-control > span { color: var(--md-sys-color-on-surface-variant); font-size: .75rem; font-weight: 650; }
+.phase4-motivation-control > div { display: flex; padding: 3px; border-radius: 999px; background: var(--md-sys-color-surface-container); }
+.phase4-motivation-control button { flex: 1; min-height: 38px; border: 0; border-radius: 999px; color: var(--md-sys-color-on-surface-variant); background: transparent; font: inherit; font-size: .8125rem; cursor: pointer; }
+.phase4-motivation-control button.is-active { color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); }
+
+.phase4-progress-tabs { display: flex; gap: 28px; margin: 0 0 34px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+.phase4-progress-tabs button { position: relative; min-height: 52px; padding: 0 2px; border: 0; color: var(--md-sys-color-on-surface-variant); background: transparent; font: 650 .9rem/1 inherit; cursor: pointer; }
+.phase4-progress-tabs button::after { content: ''; position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; transform: scaleX(0); background: var(--md-sys-color-primary); transition: transform 180ms ease; }
+.phase4-progress-tabs button.is-active { color: var(--md-sys-color-on-surface); }
+.phase4-progress-tabs button.is-active::after { transform: scaleX(1); }
+
+.phase4-overview { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); gap: 0 48px; }
+.phase4-current-goal, .phase4-week, .phase4-reading-record, .phase4-view { min-width: 0; }
+.phase4-current-goal { grid-column: 1 / -1; padding: 30px 0 34px; }
+.phase4-current-goal--empty { display: flex; align-items: center; gap: 18px; }
+.phase4-section-mark { width: 50px; height: 50px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; color: var(--md-sys-color-on-primary-container); background: var(--md-sys-color-primary-container); }
+.phase4-current-goal__heading, .phase4-current-goal__foot, .phase4-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.phase4-current-goal h2, .phase4-section-heading h2, .phase4-view h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.025em; }
+.phase4-current-goal p:not(.phase4-eyebrow) { margin: 7px 0 0; color: var(--md-sys-color-on-surface-variant); }
+.phase4-current-goal__heading > strong { color: var(--md-sys-color-primary); font-size: clamp(2rem, 5vw, 3.5rem); font-variant-numeric: tabular-nums; }
+.phase4-progress-meter { height: 8px; margin: 22px 0 12px; overflow: hidden; border-radius: 999px; background: var(--md-sys-color-surface-container-highest); }
+.phase4-progress-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--md-sys-color-primary); transition: width 360ms cubic-bezier(.2, 0, 0, 1); }
+.phase4-current-goal__foot { align-items: center; color: var(--md-sys-color-on-surface-variant); font-size: .875rem; }
+.phase4-text-action { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; padding: 0; border: 0; color: var(--md-sys-color-primary); background: transparent; font: 650 .875rem/1 inherit; cursor: pointer; }
+
+.phase4-week { padding: 34px 0; border-top: 1px solid var(--md-sys-color-outline-variant); }
+.phase4-section-heading > span { color: var(--md-sys-color-on-surface-variant); font-size: .8125rem; }
+.phase4-week__summary { display: flex; gap: 26px; margin: 28px 0; }
+.phase4-week__summary div { display: flex; align-items: center; gap: 9px; color: var(--md-sys-color-on-surface-variant); font-size: .8125rem; }
+.phase4-week__summary strong { display: block; color: var(--md-sys-color-on-surface); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.phase4-week__chart { height: 174px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.phase4-week__day { min-width: 0; display: grid; grid-template-rows: 18px 1fr 18px; gap: 6px; text-align: center; color: var(--md-sys-color-on-surface-variant); font-size: .6875rem; }
+.phase4-week__value { color: var(--md-sys-color-on-surface); font-variant-numeric: tabular-nums; }
+.phase4-week__track { display: flex; align-items: end; overflow: hidden; border-radius: 7px; background: var(--md-sys-color-surface-container); }
+.phase4-week__track > span { width: 100%; min-height: 2px; border-radius: 7px; background: var(--md-sys-color-primary); transition: height 420ms cubic-bezier(.2, 0, 0, 1); }
+.phase4-insight { margin: 22px 0 0; padding-left: 15px; border-left: 2px solid var(--md-sys-color-tertiary); color: var(--md-sys-color-on-surface-variant); font-size: .875rem; line-height: 1.6; }
+
+.phase4-reading-record { padding: 34px 0 34px 38px; border-top: 1px solid var(--md-sys-color-outline-variant); border-left: 1px solid var(--md-sys-color-outline-variant); }
+.phase4-reading-record dl { margin: 25px 0 0; }
+.phase4-reading-record dl div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+.phase4-reading-record dt { color: var(--md-sys-color-on-surface-variant); }
+.phase4-reading-record dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+
+.phase4-rewards-details { grid-column: 1 / -1; border-top: 1px solid var(--md-sys-color-outline-variant); border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+.phase4-rewards-details summary { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; }
+.phase4-rewards-details summary::-webkit-details-marker { display: none; }
+.phase4-rewards-details summary > span { display: flex; align-items: center; gap: 9px; font-weight: 650; }
+.phase4-rewards-details summary > span:last-child { color: var(--md-sys-color-on-surface-variant); font-size: .75rem; font-weight: 500; }
+.phase4-rewards-details__body { display: grid; grid-template-columns: repeat(2, 1fr); padding-bottom: 18px; }
+.phase4-rewards-details__body > div, .phase4-rewards-details__body > button { min-height: 74px; display: flex; align-items: center; gap: 13px; padding: 12px 16px; border: 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: inherit; background: transparent; text-align: left; font: inherit; }
+.phase4-rewards-details__body > button { cursor: pointer; }
+.phase4-rewards-details__body > button:hover { background: var(--md-sys-color-surface-container-low); }
+.phase4-rewards-details__body > *:nth-child(odd) { border-right: 1px solid var(--md-sys-color-outline-variant); }
+.phase4-rewards-details__body span { flex: 1; display: grid; gap: 3px; }
+.phase4-rewards-details__body small { color: var(--md-sys-color-on-surface-variant); }
+
+.phase4-milestone { display: flex; align-items: center; gap: 12px; margin: 18px 0; padding: 12px 16px; color: var(--md-sys-color-on-tertiary-container); background: var(--md-sys-color-tertiary-container); border-radius: 12px; }
+.phase4-milestone span { flex: 1; }
+.phase4-milestone button { min-height: 40px; border: 0; color: inherit; background: transparent; cursor: pointer; }
+.phase4-milestone.has-motion { animation: phase4MilestoneIn 520ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes phase4MilestoneIn { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.phase4-view { padding: 10px 0 40px; }
+.phase4-view__heading { margin-bottom: 25px; }
+.phase4-primary-action { min-height: 44px; display: inline-flex; align-items: center; gap: 7px; padding: 0 17px; border: 0; border-radius: 999px; color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); font: 650 .875rem/1 inherit; cursor: pointer; }
+.phase4-goal-form { display: grid; grid-template-columns: minmax(0, 2fr) 1fr 120px; gap: 8px 14px; margin: 0 0 28px; padding: 20px; border-radius: 16px; background: var(--md-sys-color-surface-container-low); }
+.phase4-goal-form > div:not(.phase4-goal-form__actions) { min-width: 0; display: grid; gap: 8px; }
+.phase4-goal-form label { color: var(--md-sys-color-on-surface-variant); font-size: .75rem; font-weight: 650; }
+.phase4-goal-form input, .phase4-goal-form select { min-height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--md-sys-color-outline); border-radius: 10px; color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface); font: inherit; }
+.phase4-goal-form__actions { grid-column: 1 / -1; display: flex; justify-content: end; gap: 8px; margin-top: 8px; }
+.phase4-goal-form__actions button, .phase4-goal-row > button { min-height: 42px; padding: 0 15px; border: 1px solid var(--md-sys-color-outline); border-radius: 999px; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.phase4-goal-form__actions button:last-child { border-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
+.phase4-goal-list, .phase4-achievement-list { border-top: 1px solid var(--md-sys-color-outline-variant); }
+.phase4-goal-row { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 16px; min-height: 92px; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+.phase4-goal-row__icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: var(--md-sys-color-primary); background: var(--md-sys-color-primary-container); }
+.phase4-goal-row__content > div { display: flex; justify-content: space-between; gap: 16px; }
+.phase4-goal-row h3 { margin: 0; font-size: 1rem; }
+.phase4-goal-row__content span { color: var(--md-sys-color-on-surface-variant); font-size: .8125rem; }
+.phase4-goal-row .phase4-progress-meter { height: 5px; margin: 10px 0 0; }
+.phase4-goal-row.is-complete { opacity: .68; }
+.phase4-empty-state { padding: 40px 0; color: var(--md-sys-color-on-surface-variant); }
+
+.phase4-achievement-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 15px; min-height: 88px; padding: 8px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+.phase4-achievement-row__icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--md-sys-color-on-surface-variant); background: var(--md-sys-color-surface-container); }
+.phase4-achievement-row.is-unlocked .phase4-achievement-row__icon { color: var(--md-sys-color-on-tertiary-container); background: var(--md-sys-color-tertiary-container); }
+.phase4-achievement-row h3 { margin: 0 0 4px; font-size: .95rem; }
+.phase4-achievement-row p { margin: 0; color: var(--md-sys-color-on-surface-variant); font-size: .8125rem; }
+.phase4-achievement-row > span:last-child { color: var(--md-sys-color-on-surface-variant); font-size: .75rem; }
+
+/* Calm and Off never run decorative reward motion. Loading indicators remain functional. */
+:root[data-motivation='calm'] .reward-confetti,
+:root[data-motivation='calm'] .points-confetti,
+:root[data-motivation='calm'] .theme-confetti,
+:root[data-motivation='calm'] .arc-pulse,
+:root[data-motivation='calm'] .arc-pulse-slow,
+:root[data-motivation='calm'] .arc-pulse-fast,
+:root[data-motivation='calm'] .arc-cosmic-pulse,
+:root[data-motivation='off'] .reward-confetti,
+:root[data-motivation='off'] .points-confetti,
+:root[data-motivation='off'] .theme-confetti { display: none !important; animation: none !important; }
+:root[data-motivation='calm'] .tier-card,
+:root[data-motivation='calm'] .milestone-node,
+:root[data-motivation='off'] .tier-card,
+:root[data-motivation='off'] .milestone-node { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .phase4-milestone.has-motion, .phase4-progress-meter > span, .phase4-week__track > span, .phase4-progress-tabs button::after { animation: none; transition: none; }
+}
+
+@media (max-width: 760px) {
+  .phase4-progress { width: min(100% - 28px, 1080px); padding-top: 24px; }
+  .phase4-page-heading { align-items: stretch; flex-direction: column; gap: 22px; }
+  .phase4-motivation-control { min-width: 0; }
+  .phase4-progress-tabs { gap: 18px; overflow-x: auto; }
+  .phase4-overview { grid-template-columns: 1fr; }
+  .phase4-current-goal { padding-top: 22px; }
+  .phase4-week__summary { gap: 12px; justify-content: space-between; }
+  .phase4-week__summary div { align-items: start; flex-direction: column; }
+  .phase4-reading-record { padding-left: 0; border-left: 0; }
+  .phase4-rewards-details__body { grid-template-columns: 1fr; }
+  .phase4-rewards-details__body > *:nth-child(odd) { border-right: 0; }
+  .phase4-goal-form { grid-template-columns: 1fr; }
+  .phase4-goal-form__actions { grid-column: 1; }
+  .phase4-achievement-row { grid-template-columns: 44px minmax(0, 1fr); }
+  .phase4-achievement-row > span:last-child { grid-column: 2; }
+}

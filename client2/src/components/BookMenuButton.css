@@ -1,0 +1,222 @@
+/* Book Menu Button & Actions Menu Styles */
+
+/* Menu button styling */
+.book-menu-button {
+  /* Force visibility and proper layering */
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 10;
+
+  /* Ensure it's always on top */
+  position: absolute;
+
+  /* Strict size constraints to prevent stretching */
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  max-width: 40px;
+  max-height: 40px;
+
+  /* Prevent flex shrinking/growing */
+  flex-shrink: 0;
+  flex-grow: 0;
+
+  /* Clip any overflow content */
+  overflow: hidden;
+
+  /* Remove padding that could add to width */
+  padding: 0 !important;
+
+  /* Centering */
+  align-items: center;
+  justify-content: center;
+
+  /* Circular button */
+  border-radius: 50%;
+
+  /* Better accessibility */
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.book-menu-button:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Menu button hover states */
+.book-menu-button:hover {
+  /* Smooth hover transition */
+  transition: var(--card-transition);
+}
+
+/* ===== Menu Dropdown Styling ===== */
+
+/* Menu backdrop */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 105;
+}
+
+/* Menu container - uses MD3 CSS variables for theme compatibility */
+.book-actions-menu {
+  position: fixed;
+  min-width: 200px;
+  background-color: var(--md-sys-color-surface-container-high, #f5f5f5);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--md-sys-color-outline-variant, rgba(0, 0, 0, 0.12));
+  overflow: hidden;
+  z-index: 110;
+  isolation: isolate;
+  will-change: transform;
+  transform: translateZ(0);
+  opacity: 1;
+  transform-origin: top right;
+}
+
+/* Menu item buttons - uses MD3 CSS variables for theme compatibility */
+.book-menu-item {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background-color: var(--md-sys-color-surface-container-high, #f5f5f5);
+  color: var(--md-sys-color-on-surface, #000000);
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background-color 200ms ease;
+  border-radius: 0;
+}
+
+.book-menu-item:hover {
+  background-color: var(--md-sys-color-surface-container-highest, #e8e8e8);
+}
+
+/* Primary action items (Start Reading Session) - uses MD3 color tokens */
+.book-menu-item--primary {
+  color: var(--md-sys-color-primary, #6200ee);
+}
+
+.book-menu-item--primary:hover {
+  color: var(--md-sys-color-primary, #24A8E0);
+  background-color: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+}
+
+/* Error/destructive action items (Delete, End Session) - uses MD3 color tokens */
+.book-menu-item--error {
+  color: var(--md-sys-color-error, #b00020);
+}
+
+.book-menu-item--error:hover {
+  color: var(--md-sys-color-error, #cf6679);
+  background-color: color-mix(in srgb, var(--md-sys-color-error) 10%, transparent);
+}
+
+/* Menu dividers - uses MD3 outline-variant for theme compatibility */
+.book-menu-divider {
+  height: 1px;
+  background-color: var(--md-sys-color-outline-variant, rgba(0, 0, 0, 0.08));
+  margin: 4px 0;
+}
+
+/* Menu item icon */
+.book-menu-item__icon {
+  font-size: 18px;
+}
+
+/* Dedicated delete link styling below book info */
+.md3-book-actions-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 8px;
+  position: relative;
+  z-index: 5; /* keep above cover and progress overlays */
+}
+
+.delete-book-link {
+  color: var(--md-sys-color-error);
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.delete-book-link:hover,
+.delete-book-link:focus-visible {
+  background: color-mix(in srgb, var(--md-sys-color-error) 10%, transparent);
+}
+
+/* On touch devices, hide the inline delete link to prevent accidental taps.
+   Users can access Delete via the single menu button instead. */
+@media (hover: none) {
+  .delete-book-link {
+    display: none !important;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .book-menu-button {
+    /* Smaller button on mobile with strict constraints */
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    max-width: 36px !important;
+    max-height: 36px !important;
+    top: 6px;
+    right: 6px;
+  }
+
+  .book-actions-menu {
+    right: 6px;
+    top: 44px;
+    min-width: 180px;
+  }
+}
+
+/* Dark theme adjustments */
+@media (prefers-color-scheme: dark) {
+  .book-menu-button {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--md-sys-color-on-surface);
+    border-color: rgba(0, 0, 0, 0.2);
+  }
+
+  .book-menu-button:hover {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .book-menu-button {
+    border-width: 3px;
+    font-weight: bold;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .book-menu-button,
+  .book-actions-menu {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .book-menu-button,
+  .book-actions-menu {
+    display: none;
+  }
+}

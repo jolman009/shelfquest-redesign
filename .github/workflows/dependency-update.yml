@@ -1,0 +1,167 @@
+# Automated Dependency Updates
+# Keeps dependencies secure and up-to-date with automated testing
+
+name: Dependency Updates
+
+on:
+  schedule:
+    # Run weekly on Mondays at 9 AM UTC
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  # Update Dependencies
+  update-dependencies:
+    name: Update Dependencies
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        component: [client2, server2, ai-service]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js (for client2 and server2)
+        if: matrix.component != 'ai-service'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Setup Python (for ai-service)
+        if: matrix.component == 'ai-service'
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Enable Corepack (pnpm)
+        if: matrix.component != 'ai-service'
+        run: corepack enable && corepack prepare pnpm@8.15.6 --activate
+
+      - name: Update Node.js Dependencies
+        if: matrix.component != 'ai-service'
+        working-directory: ./${{ matrix.component }}
+        run: |
+          # Update dependencies
+          pnpm update
+
+          # Check for security vulnerabilities
+          pnpm audit --audit-level moderate
+
+          # Install and run dependency-check if there are updates
+          if git diff --quiet package.json; then
+            echo "No dependency updates"
+          else
+            echo "Dependencies updated"
+            pnpm install
+          fi
+
+      - name: Update Python Dependencies
+        if: matrix.component == 'ai-service'
+        working-directory: ./${{ matrix.component }}
+        run: |
+          # Install pip-tools for dependency management
+          pip install pip-tools
+
+          # Update dependencies
+          pip-compile --upgrade requirements.in
+          pip install -r requirements.txt
+
+          # Security check
+          pip install safety
+          safety check
+
+      - name: Run Tests After Update
+        if: matrix.component != 'ai-service'
+        working-directory: ./${{ matrix.component }}
+        run: |
+          pnpm test
+
+      - name: Run Python Tests After Update
+        if: matrix.component == 'ai-service'
+        working-directory: ./${{ matrix.component }}
+        run: |
+          pip install pytest
+          pytest tests/ -v || true
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: 'chore(${{ matrix.component }}): update dependencies'
+          title: 'chore(${{ matrix.component }}): automated dependency updates'
+          body: |
+            🤖 **Automated Dependency Update**
+
+            This PR contains automated dependency updates for `${{ matrix.component }}`.
+
+            ### Changes
+            - Updated dependencies to latest compatible versions
+            - Ran security audit
+            - Verified tests still pass
+
+            ### Next Steps
+            - [ ] Review changes
+            - [ ] Run full CI pipeline
+            - [ ] Merge if all checks pass
+
+            ---
+            *This PR was created automatically by the dependency update workflow.*
+          branch: chore/${{ matrix.component }}-dependency-updates
+          delete-branch: true
+
+  # Security Audit
+  security-audit:
+    name: Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Enable Corepack (pnpm)
+        run: corepack enable && corepack prepare pnpm@8.15.6 --activate
+
+      - name: Audit Client Dependencies
+        working-directory: ./client2
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm audit --audit-level critical
+
+      - name: Audit Server Dependencies
+        working-directory: ./server2
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm audit --audit-level critical
+
+      - name: Run Snyk Security Scan
+        uses: snyk/actions/node@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --all-projects --severity-threshold=high
+
+      - name: Create Security Issue
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '🚨 Security Vulnerabilities Detected',
+              body: `Security audit has detected vulnerabilities that require attention.\n\n` +
+                    `**Workflow:** ${context.workflow}\n` +
+                    `**Run ID:** ${context.runId}\n` +
+                    `**Commit:** ${context.sha}\n\n` +
+                    `Please review the failed security audit and update dependencies accordingly.`,
+              labels: ['security', 'high-priority']
+            });

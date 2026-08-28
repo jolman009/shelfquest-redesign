@@ -1,0 +1,38 @@
+/* Scoped layout fixes for the Onboarding page */
+.onboarding-guide { writing-mode: horizontal-tb !important; text-orientation: mixed !important; }
+.onboarding-guide * {
+  writing-mode: horizontal-tb !important; /* override any accidental vertical text */
+  text-orientation: mixed !important;
+  transform: none !important; /* cancel any inherited rotations */
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+.onboarding-section {
+  width: 100%;
+  margin: 0 0 16px 0;
+}
+
+.onboarding-title {
+  margin: 0 0 8px 0;
+  line-height: 1.25;
+  letter-spacing: normal;
+  display: block;
+}
+
+.onboarding-content {
+  display: block;
+}
+
+.onboarding-list { padding-left: 20px; margin: 0; }
+.onboarding-bullets { padding-left: 20px; margin: 8px 0 0; }
+.onboarding-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.onboarding-mini-card { padding: 12px; }
+
+/* Ensure cards don’t collapse to a tiny column */
+.onboarding-guide .md3-card { width: 100%; }
+
+@media (max-width: 600px) {
+  .onboarding-guide { padding: 16px !important; }
+}

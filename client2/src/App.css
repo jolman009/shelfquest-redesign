@@ -1,0 +1,496 @@
+/* src/App.css */
+
+/* ===============================================
+   MATERIAL DESIGN 3 APPLICATION STYLES
+   Main Application Layout & Global Styles
+   =============================================== */
+
+/* Material Design 3 Base Styles imported in App.jsx */
+
+/* Import Material Design 3 Component Animations */
+@import './components/Material3/animations.css';
+
+
+/* ===============================================
+   ROOT APPLICATION STYLES
+   =============================================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  
+  /* Material Design 3 Base Colors */
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-background);
+  
+  /* Typography */
+  font-family: var(--md-sys-typescale-body-large-font-family, "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif);
+  font-size: var(--md-sys-typescale-body-large-size, 1rem);
+  line-height: var(--md-sys-typescale-body-large-line-height, 1.5);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking, 0.5px);
+  
+  /* Smooth theme transitions */
+  transition: 
+    background-color var(--md-sys-motion-duration-medium2, 300ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    color var(--md-sys-motion-duration-medium2, 300ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* ===============================================
+   APPLICATION LAYOUT
+   =============================================== */
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  
+  /* Elevation */
+  box-shadow: var(--md-sys-elevation-level1, 
+    0px 1px 2px rgba(0, 0, 0, 0.3), 
+    0px 1px 3px 1px rgba(0, 0, 0, 0.15)
+  );
+  
+  /* Smooth transitions */
+  transition: 
+    background-color var(--md-sys-motion-duration-medium2, 300ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    box-shadow var(--md-sys-motion-duration-short4, 200ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--md-sys-spacing-4, 16px);
+  
+  /* Content spacing */
+  gap: var(--md-sys-spacing-6, 24px);
+  
+  /* Max width for readability */
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.app-footer {
+  background-color: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
+  padding: var(--md-sys-spacing-6, 24px);
+  text-align: center;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  
+  /* Typography */
+  font-size: var(--md-sys-typescale-body-small-size, 0.75rem);
+  
+  /* Smooth transitions */
+  transition: 
+    background-color var(--md-sys-motion-duration-medium2, 300ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    color var(--md-sys-motion-duration-medium2, 300ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* ===============================================
+   BOOK LIBRARY SPECIFIC LAYOUTS
+   =============================================== */
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--md-sys-spacing-6, 24px);
+  padding: var(--md-sys-spacing-4, 16px) 0;
+}
+
+.library-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-spacing-4, 16px);
+  padding: var(--md-sys-spacing-4, 16px) 0;
+}
+
+.book-card {
+  background-color: var(--md-sys-color-surface-container);
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  padding: var(--md-sys-spacing-4, 2px);
+  
+  /* Elevation */
+  box-shadow: var(--md-sys-elevation-level1, 
+    0px 1px 2px rgba(0, 0, 0, 0.3), 
+    0px 1px 3px 1px rgba(0, 0, 0, 0.15)
+  );
+  
+  /* Interactions */
+  transition: all var(--md-sys-motion-duration-short4, 200ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+  cursor: pointer;
+}
+
+.book-card:hover {
+  background-color: var(--md-sys-color-surface-container-high);
+  box-shadow: var(--md-sys-elevation-level2, 
+    0px 1px 2px rgba(0, 0, 0, 0.3), 
+    0px 2px 6px 2px rgba(0, 0, 0, 0.15)
+  );
+}
+
+.book-card:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* ===============================================
+   NAVIGATION STYLES
+   =============================================== */
+
+.navigation-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md-sys-spacing-4, 16px) var(--md-sys-spacing-6, 24px);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.navigation-rail {
+  width: 80px;
+  min-height: 100vh;
+  background-color: var(--md-sys-color-surface-container);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--md-sys-spacing-4, 16px) 0;
+  gap: var(--md-sys-spacing-4, 16px);
+}
+
+.navigation-drawer {
+  width: 280px;
+  min-height: 100vh;
+  background-color: var(--md-sys-color-surface-container-low);
+  display: flex;
+  flex-direction: column;
+  padding: var(--md-sys-spacing-6, 24px);
+  gap: var(--md-sys-spacing-2, 8px);
+}
+
+/* ===============================================
+   CONTENT AREAS
+   =============================================== */
+
+.content-section {
+  background-color: var(--md-sys-color-surface);
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  padding: var(--md-sys-spacing-6, 24px);
+  margin-bottom: var(--md-sys-spacing-6, 24px);
+  
+  /* Subtle elevation */
+  box-shadow: var(--md-sys-elevation-level1, 
+    0px 1px 2px rgba(0, 0, 0, 0.3), 
+    0px 1px 3px 1px rgba(0, 0, 0, 0.15)
+  );
+}
+
+.hero-section {
+  background: linear-gradient(
+    135deg,
+    var(--md-sys-color-primary-container),
+    var(--md-sys-color-tertiary-container)
+  );
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: var(--md-sys-shape-corner-extra-large, 24px);
+  padding: var(--md-sys-spacing-8, 32px);
+  text-align: center;
+  margin-bottom: var(--md-sys-spacing-8, 32px);
+}
+
+/* ===============================================
+   TYPOGRAPHY UTILITIES
+   =============================================== */
+
+.headline-large {
+  font-family: var(--md-sys-typescale-headline-large-font-family, "Google Sans", "Inter", system-ui, sans-serif);
+  font-size: var(--md-sys-typescale-headline-large-size, 2rem);
+  font-weight: var(--md-sys-typescale-headline-large-weight, 400);
+  line-height: var(--md-sys-typescale-headline-large-line-height, 2.5rem);
+  letter-spacing: var(--md-sys-typescale-headline-large-tracking, 0);
+}
+
+.headline-medium {
+  font-family: var(--md-sys-typescale-headline-medium-font-family, "Google Sans", "Inter", system-ui, sans-serif);
+  font-size: var(--md-sys-typescale-headline-medium-size, 1.75rem);
+  font-weight: var(--md-sys-typescale-headline-medium-weight, 400);
+  line-height: var(--md-sys-typescale-headline-medium-line-height, 2.25rem);
+  letter-spacing: var(--md-sys-typescale-headline-medium-tracking, 0);
+}
+
+.title-large {
+  font-family: var(--md-sys-typescale-title-large-font-family, "Google Sans", "Inter", system-ui, sans-serif);
+  font-size: var(--md-sys-typescale-title-large-size, 1.375rem);
+  font-weight: var(--md-sys-typescale-title-large-weight, 400);
+  line-height: var(--md-sys-typescale-title-large-line-height, 1.75rem);
+  letter-spacing: var(--md-sys-typescale-title-large-tracking, 0);
+}
+
+.body-large {
+  font-family: var(--md-sys-typescale-body-large-font-family, "Inter", system-ui, sans-serif);
+  font-size: var(--md-sys-typescale-body-large-size, 1rem);
+  font-weight: var(--md-sys-typescale-body-large-weight, 400);
+  line-height: var(--md-sys-typescale-body-large-line-height, 1.5rem);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking, 0.5px);
+}
+
+.body-medium {
+  font-family: var(--md-sys-typescale-body-medium-font-family, "Inter", system-ui, sans-serif);
+  font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+  font-weight: var(--md-sys-typescale-body-medium-weight, 400);
+  line-height: var(--md-sys-typescale-body-medium-line-height, 1.25rem);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking, 0.25px);
+}
+
+.label-large {
+  font-family: var(--md-sys-typescale-label-large-font-family, "Inter", system-ui, sans-serif);
+  font-size: var(--md-sys-typescale-label-large-size, 0.875rem);
+  font-weight: var(--md-sys-typescale-label-large-weight, 500);
+  line-height: var(--md-sys-typescale-label-large-line-height, 1.25rem);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking, 0.1px);
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+/* Mobile (< 600px) */
+@media (max-width: 599px) {
+  .app-main {
+    padding: var(--md-sys-spacing-3, 12px);
+    gap: var(--md-sys-spacing-4, 16px);
+  }
+  
+  .library-grid {
+    grid-template-columns: 1fr;
+    gap: var(--md-sys-spacing-4, 16px);
+  }
+  
+  .content-section {
+    padding: var(--md-sys-spacing-4, 16px);
+    margin-bottom: var(--md-sys-spacing-4, 16px);
+  }
+  
+  .hero-section {
+    padding: var(--md-sys-spacing-6, 24px);
+    margin-bottom: var(--md-sys-spacing-6, 24px);
+  }
+  
+  .navigation-bar {
+    padding: var(--md-sys-spacing-3, 12px) var(--md-sys-spacing-4, 16px);
+  }
+}
+
+/* Tablet (600px - 1080px) */
+@media (min-width: 600px) and (max-width: 1080px) {
+  .library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+
+  .app-main {
+    padding: var(--md-sys-spacing-5, 20px);
+  }
+}
+
+/* Desktop (> 1080px) */
+@media (min-width: 1081px) {
+  .app-main {
+    padding: var(--md-sys-spacing-6, 24px);
+  }
+  
+  .library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+}
+
+/* ===============================================
+   ACCESSIBILITY
+   =============================================== */
+
+/* Focus styles */
+.focusable:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--md-sys-shape-corner-small, 8px);
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .app-header,
+  .app-footer,
+  .book-card,
+  .content-section {
+    border: 1px solid var(--md-sys-color-outline);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #root,
+  .app-header,
+  .app-footer,
+  .book-card,
+  .content-section,
+  .hero-section {
+    transition: none;
+  }
+}
+
+/* ===============================================
+   DARK THEME ADJUSTMENTS
+   =============================================== */
+
+@media (prefers-color-scheme: dark) {
+  #root {
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
+  }
+  
+  .app-header {
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+  }
+  
+  .app-footer {
+    background-color: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  
+  .book-card {
+    background-color: var(--md-sys-color-surface-container);
+  }
+  
+  .book-card:hover {
+    background-color: var(--md-sys-color-surface-container-high);
+  }
+}
+
+/* ===============================================
+   PRINT STYLES
+   =============================================== */
+
+@media print {
+  .app-header,
+  .app-footer,
+  .navigation-bar,
+  .navigation-rail,
+  .navigation-drawer {
+    display: none;
+  }
+  
+  .app-main {
+    padding: 0;
+    max-width: none;
+  }
+  
+  .book-card,
+  .content-section {
+    box-shadow: none;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    break-inside: avoid;
+  }
+}
+
+    /* FloatingWidget.css or similar */
+    .notepad-widget {
+      position: fixed;
+      bottom: 20px; /* Example starting position */
+      right: 20px; /* Example starting position */
+      background-color: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      padding: 10px;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+      z-index: 1000; /* Ensures it's above other elements */
+      width: 300px; /* Example width */
+      height: 200px; /* Example height */
+      resize: both; /* Optional: allow resizing */
+      overflow: auto; /* Optional: add scrollbars if content overflows */
+    }
+
+    .notepad-widget textarea {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      resize: none; /* Prevent textarea from being resized independently */
+    }
+
+/* ===============================================
+   CRITICAL UI FIXES - DEPLOYMENT ISSUES
+   =============================================== */
+
+/* Upload Page Text Visibility Fix - CRITICAL */
+[data-theme="light"] .upload-main-text,
+.light .upload-main-text,
+:root:not([data-theme="dark"]) .upload-main-text,
+.upload-main-text { color: var(--md-sys-color-on-surface) !important; }
+
+[data-theme="dark"] .upload-main-text,
+.dark .upload-main-text {
+  color: var(--md-sys-color-on-surface-container) !important;
+}
+
+/* NAVIGATION TOOLTIP FIX - NUCLEAR APPROACH */
+
+/* 1. COMPLETELY DISABLE ALL PSEUDO-ELEMENTS ON NAVIGATION */
+.md3-rail-destination::before,
+.md3-rail-destination::after,
+.md3-rail-destination:hover::before,
+.md3-rail-destination:hover::after,
+.md3-rail-destination:active::before,
+.md3-rail-destination:active::after,
+.md3-rail-destination.active::before,
+.md3-rail-destination.active::after {
+  display: none !important;
+  content: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 2. REMOVE ALL BROWSER TOOLTIPS FROM NAVIGATION */
+.md3-navigation-rail *[title],
+.premium-header *[title],
+.md3-top-app-bar *[title] {
+  position: relative !important;
+}
+
+.md3-navigation-rail *[title]:hover::after,
+.md3-navigation-rail *[title]:hover::before,
+.premium-header *[title]:hover::after,
+.premium-header *[title]:hover::before,
+.md3-top-app-bar *[title]:hover::after,
+.md3-top-app-bar *[title]:hover::before {
+  display: none !important;
+  content: none !important;
+  visibility: hidden !important;
+}
+
+/* 3. DISABLE ALL MD3 TOOLTIPS IN NAVIGATION AREAS */
+.md3-navigation-rail .md3-tooltip,
+.md3-navigation-rail [role="tooltip"],
+.premium-header .md3-tooltip,
+.premium-header [role="tooltip"],
+.md3-top-app-bar .md3-tooltip,
+.md3-top-app-bar [role="tooltip"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: -9999 !important;
+}
+
+/* CLEAN FIX: Removed overly aggressive !important rules that were conflicting
+   with Material Design 3 rendering pipeline. The proper z-index layering is now
+   handled in PremiumNavigation.css without !important declarations. */

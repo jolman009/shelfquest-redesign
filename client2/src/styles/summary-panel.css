@@ -1,0 +1,80 @@
+.phase4-ai-review {
+  display: grid;
+  gap: 13px;
+  color: var(--md-sys-color-on-surface);
+}
+
+.phase4-ai-review__header,
+.phase4-ai-review__header > div,
+.phase4-ai-source,
+.phase4-ai-privacy,
+.phase4-ai-start,
+.phase4-ai-output__actions,
+.phase4-ai-feedback {
+  display: flex;
+  align-items: center;
+}
+
+.phase4-ai-review__header { justify-content: space-between; gap: 12px; }
+.phase4-ai-review__header > div { gap: 9px; }
+.phase4-ai-review__header span { display: grid; gap: 2px; }
+.phase4-ai-review__header strong { font-size: .9375rem; }
+.phase4-ai-review__header small { color: var(--md-sys-color-on-surface-variant); font-size: .6875rem; }
+.phase4-ai-review__header > button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; color: inherit; background: transparent; cursor: pointer; }
+.phase4-ai-review__header > button:hover { background: var(--md-sys-color-surface-container-highest); }
+
+.phase4-ai-source {
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 10px;
+  background: var(--md-sys-color-surface-container-low);
+  font-size: .75rem;
+}
+.phase4-ai-source > span { color: var(--md-sys-color-on-surface-variant); }
+.phase4-ai-source > strong { flex: 1 0 60%; }
+.phase4-ai-source.is-unavailable { border-color: var(--md-sys-color-error); }
+
+.phase4-ai-privacy { align-items: flex-start; gap: 8px; margin: 0; color: var(--md-sys-color-on-surface-variant); font-size: .75rem; line-height: 1.45; }
+.phase4-ai-privacy svg { flex: 0 0 auto; color: var(--md-sys-color-primary); }
+.phase4-ai-start { justify-content: space-between; gap: 10px; }
+.phase4-ai-mode { display: flex; padding: 3px; border-radius: 999px; background: var(--md-sys-color-surface-container); }
+.phase4-ai-mode button { min-height: 36px; padding: 0 13px; border: 0; border-radius: 999px; color: var(--md-sys-color-on-surface-variant); background: transparent; font: inherit; font-size: .75rem; cursor: pointer; }
+.phase4-ai-mode button.is-active { color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); }
+.phase4-ai-primary { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 15px; border: 0; border-radius: 999px; color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); font: 650 .8125rem/1 inherit; cursor: pointer; }
+.phase4-ai-primary:disabled { opacity: .48; cursor: not-allowed; }
+
+.phase4-ai-state { display: flex; align-items: center; gap: 9px; padding: 12px; border-radius: 10px; color: var(--md-sys-color-on-surface-variant); background: var(--md-sys-color-surface-container); font-size: .8125rem; }
+.phase4-ai-state strong, .phase4-ai-state span:not(.phase4-ai-spinner), .phase4-ai-state small { display: block; }
+.phase4-ai-state strong { color: var(--md-sys-color-on-surface); }
+.phase4-ai-state.is-quota, .phase4-ai-state.is-privacy, .phase4-ai-state.is-unavailable, .phase4-ai-state.is-insufficient { display: grid; border-left: 3px solid var(--md-sys-color-tertiary); }
+.phase4-ai-state.is-unavailable { border-left-color: var(--md-sys-color-error); }
+.phase4-ai-spinner { width: 16px; height: 16px; flex: 0 0 auto; border: 2px solid var(--md-sys-color-outline-variant); border-top-color: var(--md-sys-color-primary); border-radius: 50%; animation: phase4AiSpin 800ms linear infinite; }
+@keyframes phase4AiSpin { to { transform: rotate(360deg); } }
+
+.phase4-ai-output { display: grid; gap: 10px; }
+.phase4-ai-output > label { font-size: .75rem; font-weight: 650; }
+.phase4-ai-output textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 190px; padding: 12px; border: 1px solid var(--md-sys-color-outline); border-radius: 12px; color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface); font: 400 .875rem/1.55 inherit; }
+.phase4-ai-output textarea:focus { outline: 2px solid var(--md-sys-color-primary); outline-offset: 1px; }
+.phase4-ai-cached { width: fit-content; padding: 4px 8px; border-radius: 999px; color: var(--md-sys-color-on-surface-variant); background: var(--md-sys-color-surface-container-high); font-size: .6875rem; }
+.phase4-ai-guardrail { margin: 0; color: var(--md-sys-color-on-surface-variant); font-size: .75rem; }
+.phase4-ai-output__actions { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.phase4-ai-output__actions button { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 999px; color: inherit; background: transparent; font: 600 .75rem/1 inherit; cursor: pointer; }
+.phase4-ai-output__actions button.is-primary { border-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
+.phase4-ai-output__actions button:disabled { opacity: .45; }
+.phase4-ai-feedback { justify-content: flex-end; gap: 3px; padding-top: 4px; border-top: 1px solid var(--md-sys-color-outline-variant); }
+.phase4-ai-feedback > span { margin-right: 5px; color: var(--md-sys-color-on-surface-variant); font-size: .75rem; }
+.phase4-ai-feedback button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; color: var(--md-sys-color-on-surface-variant); background: transparent; cursor: pointer; }
+.phase4-ai-feedback button[aria-pressed='true'] { color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); }
+
+.phase4-note-ai { margin: 14px 0; padding: 14px; border: 1px solid var(--md-sys-color-outline-variant); border-radius: 14px; background: var(--md-sys-color-surface-container-low); }
+.phase4-note-ai .phase4-ai-output textarea { min-height: 150px; }
+
+@media (max-width: 520px) {
+  .phase4-ai-start { align-items: stretch; flex-direction: column; }
+  .phase4-ai-output__actions { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .phase4-ai-output__actions button.is-primary { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) { .phase4-ai-spinner { animation-duration: 1.5s; } }

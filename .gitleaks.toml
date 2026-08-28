@@ -1,0 +1,138 @@
+# GitLeaks configuration for ShelfQuest / Literati-Library
+#
+# The default GitLeaks rules are aggressive on entropy/regex and produce many
+# false positives against documentation, examples, and test fixtures. This
+# config inherits the upstream defaults and layers project-specific allowlists
+# on top.
+#
+# Real secrets (Google API key, Vercel token) discovered by TruffleHog have been
+# rotated and revoked — those historical values are now dead, so allowlisting
+# their containing commits poses no risk. New live secrets in unallowlisted
+# locations will still trip the scanner.
+#
+# ⚠️  HISTORY-REWRITE GOTCHA (learned 2026-06-08):
+# The scheduled (cron) gitleaks run scans the FULL history; push runs scan only
+# the diff. Allowlisting by *commit SHA* is fragile: a `git filter-repo` /
+# rebase rewrites every downstream SHA, so the `commits = [...]` list below
+# silently becomes dead pointers and the scanner re-flags everything it was
+# suppressing. The 2026-06-06 zip-key purge did exactly this. Prefer DURABLE
+# allowlists (paths / value-regexes) for known dead-or-public values; reserve
+# commit-SHA entries for things that can't be matched any other way, and expect
+# to re-map them after any history rewrite.
+#
+# Schema docs: https://github.com/gitleaks/gitleaks#configuration
+# All allowlist members (paths, commits, regexes, stopwords) must be flat
+# arrays of strings directly under [allowlist].
+
+[extend]
+# Inherit the upstream default rules so we don't regress detection coverage.
+useDefault = true
+
+# Defense-in-depth rule tied to the 2026-06-06 incident: a live Google AI Studio
+# (Gemini) key leaked via ai-service/.env *inside* a committed ai-service.zip.
+# IMPORTANT: gitleaks scans git text content, NOT the contents of binary archives,
+# so this rule would NOT have caught the zipped key — the primary guard is the
+# `*.zip` ignore in .gitignore. This named rule is here so that any future
+# plaintext occurrence of an AIza-prefixed key is flagged with a clear, on-purpose
+# rule id (the upstream gcp-api-key rule also matches; a named hit aids triage).
+[[rules]]
+id = "google-ai-studio-key"
+description = "Google API key (AIza-prefixed: AI Studio / Gemini / GCP)"
+regex = '''AIza[0-9A-Za-z_\-]{35}'''
+keywords = ["AIza"]
+
+[allowlist]
+description = "Project-wide allowlist for known false positives"
+
+# Path-based allowlist: anything matching these regexes is exempt from all
+# rules. Scoped to files that exist precisely to hold placeholder/example/test
+# values or that document API usage with sample curl commands.
+paths = [
+    # Example/template env files (intentionally contain `your_*_key` placeholders
+    # and truncated example tokens like `eyJhbGciOiJIUzI1NiIs...`)
+    '''(.*/)?\.env\.example$''',
+    '''(.*/)?\.env\.test$''',
+    '''(.*/)?\.env\.production\.example$''',
+    '''(.*/)?\.env\.development\.example$''',
+
+    # Real env files (client2/.env.production, client2/.env.development,
+    # extension/.env.development). These are gitignored, so they cannot be
+    # committed going forward — only historical commits (from before they were
+    # gitignored) contain them, and they hold browser-public values:
+    #   - Supabase ANON keys (public by design, RLS-protected)
+    #   - VITE_GOOGLE_API_KEY (a VITE_ browser key already shipped in the client
+    #     bundle; secured by Google Cloud Console referrer/API restrictions, NOT
+    #     secrecy — so its presence in history is not an added exposure).
+    # Path-allowlisting is DURABLE across history rewrites (unlike commit SHAs,
+    # which rot — see the note on the `commits` list below).
+    '''(.*/)?\.env\.production$''',
+    '''(.*/)?\.env\.development$''',
+
+    # Dead BYOK relic. restore-anthropic-key.html stored an Anthropic key as
+    # base64 (the "encryption" in utils/crypto.js was Caesar-shift + base64, i.e.
+    # no secret at all). The underlying key was liveness-tested 2026-06-09 ->
+    # HTTP 401 "invalid x-api-key" (revoked/dead), and the file was deleted from
+    # the tree. A sweep found no sibling restore-*-key.html files for other
+    # providers. Allowlisted so a future gitleaks-action scanner bump (its current
+    # binary lacks the anthropic-api-key rule, so CI doesn't flag this yet) won't
+    # start failing on the inert blob.
+    '''(.*/)?restore-anthropic-key\.html$''',
+
+    # Documentation that includes sample curl/env snippets
+    '''docs/.*\.md$''',
+    '''legal/.*\.md$''',
+    '''security-audit/.*\.md$''',
+    '''server2/SECURITY_DOCUMENTATION\.md$''',
+    '''GAMIFICATION_INTEGRATION_GUIDE\.md$''',
+    '''GAMIFICATION_INTEGRATION_STATUS\.md$''',
+    '''DEPLOYMENT_AUTOMATION_SETUP\.md$''',
+
+    # Test fixtures with intentionally-fake tokens (e.g. expired-JWT simulation)
+    '''client2/tests/.*''',
+    '''server2/tests/.*''',
+    '''test-supabase-connection\.js$''',
+    '''run_readiness\.ps1$''',
+]
+
+# Reviewed historical commits. These contained either credentials that have
+# since been rotated/revoked at the provider (dead values) or documented
+# placeholder snippets. Allowlisting the *commit*, not the file path, means
+# new leaks in the same files would still be detected on future commits.
+#
+# ⚠️  STALE AFTER 2026-06-06: every SHA below predates the filter-repo rewrite
+# and no longer resolves (`git cat-file -t <sha>` → "could not get object
+# info"). They are harmless (gitleaks ignores unknown commits) but no longer do
+# anything. The env-file findings they used to cover are now handled durably by
+# the `paths` allowlist above; the CI JWT placeholder by the `regexes` above.
+# Kept as an audit trail of what was reviewed. Re-map or delete on next cleanup.
+commits = [
+    "a85cabc3d97defa5d4c2f2826c6593cd1ba7a5ad",  # Google API key in .env.production (revoked)
+    "4cf251d5ce7223b59ffb51dd0cf7dc0f7f8c05a2",  # Google API key in .env.development (revoked)
+    "9ba41f1dab71b66b0ab56638328b148d640d82a4",  # Supabase anon key in .env.production (public anon, RLS-protected)
+    "b8b9bd8e91d1d22fe5d5a41de6e6d615f393492f",  # init commit with .env.production
+    "610b2a7e0ac30a94cc8669c011065022d7f5ab9d",  # Supabase anon key in .env.development
+    "0bf1eb5a465ac0bc255a5c008218fecd962afb40",  # Supabase anon key in extension/.env.development
+    "de37423d54d2078e9159d0bdc01a94b15f7f885c",  # workflow curl-auth-header examples
+    "924b54a12e095dff1dcf5e5c1b2c37d0147a719b",  # init CI/CD pipeline with workflow secret refs
+    "f836c3b26161a49e4e3e1acea8a5389e3fa1ac95",  # .env.example placeholders added
+    "646e52341453e8406d5401e77f87d70925499f78",  # server .env.example/.env.test placeholders
+    "5d4dcc473537dd9ab885b7932ec42b4f57c4b16e",  # fake JWT in security.spec.js test
+    "33a058149db9e71a617ddcdd5b184e63019257b2",  # gamification docs curl examples
+    "2e91451db24bdccb6bce24b1e732cd1f5cf644e1",  # legal/data-export-implementation.md curl examples
+    "d5fbc45e4d2ef86a61c56cc36e8763e6c962c9a0",  # server2/SECURITY_DOCUMENTATION.md curl example
+    "869fd4bef4ee554c8fdfc0466b319442e5e35117",  # docs/API.md + docs/DEPLOYMENT.md examples
+    "a5173073e2fe873ce9277a569d2a2f05c9f366e4",  # docs/DOCKER.md placeholder env snippet
+    "f1f6584247fa64a53f92aa50788ac230ce8e029b",  # run_readiness.ps1 example token
+]
+
+# Placeholder strings that look secret-shaped but are documentation literals
+# or test fixtures. Matched anywhere in a finding's secret/match.
+regexes = [
+    '''your[-_](?:secret|api[-_]?key|password|token)''',
+    '''your[-_]super[-_]secure[-_]secret''',
+    '''placeholder[-_](?:key|secret|token|password)''',
+    '''(?:invalid|valid|fake|test|mock|example|sample|dummy)[-_]token''',
+    '''regular[-_]user[-_]token''',
+    '''test_jwt_secret[-_a-z0-9]*''',  # CI workflow placeholder (e.g. test_jwt_secret_32_characters_long in ci.yml / ci-cd-integrated.yml)
+    '''xxxxx''',  # docs commonly redact with x's
+]

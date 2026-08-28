@@ -1,0 +1,580 @@
+/* Premium Navigation Rail - Material Design 3 */
+
+.md3-navigation-rail {
+  position: relative;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  background: var(--md-sys-color-surface-container-low);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  flex-direction: column;
+  transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+  z-index: 1;
+  overflow: visible;
+  color: var(--md-sys-color-on-surface);
+}
+
+
+.navigation-pane[data-collapsed="true"] .md3-navigation-rail {
+  padding: 16px 12px;
+}
+
+/* Header section — height must match .premium-header in PremiumHeader.css */
+.md3-rail-header {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  gap: 16px;
+  border-bottom: 1px solid var(--md-sys-color-outline);
+  min-height: 0;
+  height: auto;
+  box-sizing: border-box;
+  background: var(--md-sys-color-surface-container-low);
+  transition: background-color 0.3s ease;
+}
+
+.md3-rail-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--md-sys-color-primary);
+  letter-spacing: 0.15px;
+  white-space: nowrap;
+}
+
+/* Icon button */
+.md3-icon-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.md3-icon-button:hover {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Destinations container */
+.md3-rail-destinations {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  overflow-x: visible;
+}
+
+/* Navigation destination item with premium transitions */
+.md3-rail-destination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 56px;
+  border-radius: 28px;
+  text-decoration: none;
+  color: var(--md-sys-color-on-surface-variant);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1; /* FIX: Establish stacking context for proper z-index layering */
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  transform: translateX(0);
+  backdrop-filter: blur(0px);
+  flex-shrink: 0;
+}
+
+/* Staggered entrance animation for rail destinations */
+.md3-rail-destination:nth-child(1) { animation-delay: 0.1s; }
+.md3-rail-destination:nth-child(2) { animation-delay: 0.2s; }
+.md3-rail-destination:nth-child(3) { animation-delay: 0.3s; }
+.md3-rail-destination:nth-child(4) { animation-delay: 0.4s; }
+.md3-rail-destination:nth-child(5) { animation-delay: 0.5s; }
+.md3-rail-destination:nth-child(6) { animation-delay: 0.6s; }
+.md3-rail-destination:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes railItemEntrance {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.md3-navigation-rail.collapsed .md3-rail-destination {
+  padding: 0;
+  justify-content: center;
+}
+
+/* Ensure labels are visible in expanded state */
+.md3-navigation-rail.expanded .md3-rail-destination-label,
+.md3-navigation-rail:not(.collapsed) .md3-rail-destination-label {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Ensure labels are hidden in collapsed state */
+.md3-navigation-rail.collapsed .md3-rail-destination-label {
+  display: none;
+}
+
+.md3-rail-destination:hover {
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  transform: translateX(8px);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.md3-rail-destination.active {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* Destination icon with premium hover effects */
+.md3-rail-destination-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2; /* FIX: Ensure icon is ABOVE pseudo-elements and backgrounds */
+}
+
+.md3-rail-destination-icon .material-symbols-outlined {
+  font-size: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.md3-rail-destination:hover .md3-rail-destination-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.md3-rail-destination:hover .md3-rail-destination-icon .material-symbols-outlined {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.md3-rail-destination:active .md3-rail-destination-icon {
+  transform: scale(0.95) rotate(-2deg);
+}
+
+/* Enhanced collapsed state hover */
+.md3-navigation-rail.collapsed .md3-rail-destination:hover {
+  transform: scale(1.1);
+  border-radius: 50%;
+}
+
+.md3-navigation-rail.collapsed .md3-rail-destination:hover .md3-rail-destination-icon {
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* Destination label with premium effects */
+.md3-rail-destination-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: left center;
+  position: relative;
+  z-index: 2; /* Ensure text is ABOVE pseudo-elements and backgrounds */
+  display: block; /* Ensure label renders as block element */
+  visibility: visible; /* Explicitly set visibility */
+  opacity: 1; /* Explicitly set opacity */
+}
+
+.md3-rail-destination:hover .md3-rail-destination-label {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transform: scale(1.05);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Badge */
+.md3-badge {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  background: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Collapsible section groups ── */
+
+.md3-rail-section {
+  margin-top: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.md3-rail-section-header {
+  min-height: var(--sq-control-min-size, 44px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: none;
+  border-left: 3px solid transparent;
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 60%, transparent);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  user-select: none;
+}
+
+/* ── Per-section tint (Option A) + left border accent (Option B) ── */
+
+/* AI & Discovery — primary tint */
+.md3-rail-section[data-section="ai"] .md3-rail-section-header {
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 35%, var(--md-sys-color-surface-container-low));
+  border-left-color: var(--md-sys-color-primary);
+}
+
+.md3-rail-section[data-section="ai"] .md3-rail-section-header:hover {
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 55%, var(--md-sys-color-surface-container-low));
+}
+
+.md3-rail-section[data-section="ai"] .md3-rail-section-icon {
+  color: var(--md-sys-color-primary);
+}
+
+/* Progress — tertiary tint */
+.md3-rail-section[data-section="progress"] .md3-rail-section-header {
+  background: color-mix(in srgb, var(--md-sys-color-tertiary-container) 35%, var(--md-sys-color-surface-container-low));
+  border-left-color: var(--md-sys-color-tertiary);
+}
+
+.md3-rail-section[data-section="progress"] .md3-rail-section-header:hover {
+  background: color-mix(in srgb, var(--md-sys-color-tertiary-container) 55%, var(--md-sys-color-surface-container-low));
+}
+
+.md3-rail-section[data-section="progress"] .md3-rail-section-icon {
+  color: var(--md-sys-color-tertiary);
+}
+
+/* System — neutral with subtle outline accent */
+.md3-rail-section[data-section="system"] .md3-rail-section-header {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 50%, transparent);
+  border-left-color: var(--md-sys-color-outline);
+}
+
+.md3-rail-section[data-section="system"] .md3-rail-section-header:hover {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.md3-rail-section[data-section="system"] .md3-rail-section-icon {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* General hover and active states */
+.md3-rail-section-header:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+.md3-rail-section-header.has-active {
+  color: var(--md-sys-color-primary);
+}
+
+.md3-rail-section-header:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.md3-rail-section-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.md3-rail-section-label {
+  flex: 1;
+  text-align: left;
+}
+
+.md3-rail-section-chevron {
+  font-size: 18px;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.md3-rail-section-chevron.open {
+  transform: rotate(180deg);
+}
+
+.md3-rail-section-items {
+  padding-left: 8px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  animation: sectionExpand 0.2s ease-out;
+}
+
+.md3-rail-section-items .md3-rail-destination {
+  height: 48px;
+  font-size: 13px;
+}
+
+@keyframes sectionExpand {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 300px;
+  }
+}
+
+/* Section toggle in collapsed rail */
+.md3-rail-section-toggle {
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+.md3-rail-section-toggle.active {
+  opacity: 1;
+}
+
+/* Logout button with distinctive styling */
+.md3-rail-destination-logout {
+  margin-top: 8px;
+  color: var(--md-sys-color-error);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  padding-top: 12px;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+.md3-rail-destination-logout:hover {
+  background: color-mix(in srgb, var(--md-sys-color-error) 8%, transparent);
+  color: var(--md-sys-color-error);
+}
+
+/* Upgrade accent */
+.nav-upgrade-accent .md3-rail-destination-icon .material-symbols-outlined {
+  color: var(--md-sys-color-tertiary);
+}
+
+.nav-upgrade-accent .md3-rail-destination-label {
+  color: var(--md-sys-color-tertiary);
+  font-weight: 600;
+}
+
+.md3-rail-destination-logout .md3-rail-destination-label {
+  color: var(--md-sys-color-error);
+}
+
+.md3-rail-destination-logout:hover .md3-rail-destination-label {
+  font-weight: 700;
+}
+
+/* Light mode logout styling */
+:root:not([data-theme="dark"]) .md3-rail-destination-logout {
+  color: #dc2626;
+}
+
+:root:not([data-theme="dark"]) .md3-rail-destination-logout:hover {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+}
+
+:root:not([data-theme="dark"]) .md3-rail-destination-logout .md3-rail-destination-label {
+  color: #dc2626;
+}
+
+/* Footer section */
+.md3-rail-footer {
+  padding: 12px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-low);
+  transition: background-color 0.3s ease;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.md3-navigation-rail {
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive Breakpoints */
+
+/* Desktop - ensure navigation rail is visible */
+@media (min-width: 1081px) {
+  .md3-navigation-rail {
+    display: flex;
+  }
+}
+
+/* Mobile - convert to bottom navigation */
+@media (max-width: 1080px) {
+  .md3-navigation-rail {
+    display: none;
+  }
+}
+
+/* Simplified MD3 Hover Effects - Fixed Z-Index Issues */
+.md3-rail-destination::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: var(--md-sys-color-surface-container-high);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: -1; /* FIX: Explicitly layer BEHIND text content */
+}
+
+.md3-rail-destination::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: radial-gradient(circle at center,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: -1; /* FIX: Explicitly layer BEHIND text content */
+}
+
+.md3-rail-destination:hover::before {
+  opacity: 0.8;
+}
+
+.md3-rail-destination:hover::after {
+  opacity: 0.6;
+}
+
+.md3-rail-destination:active::before {
+  opacity: 0.16;
+  transform: scale(0.95);
+  transition: all 0.1s ease;
+}
+
+.md3-rail-destination.active::before {
+  opacity: 0.2;
+  transform: scale(1);
+  background: var(--md-sys-color-primary);
+}
+
+.md3-rail-destination.active::after {
+  opacity: 0;
+}
+
+/* Premium ripple animation */
+@keyframes ripple-pulse {
+  0%, 100% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.1;
+  }
+}
+
+/* Focus visible styles */
+.md3-rail-destination:focus-visible,
+.md3-icon-button:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Light mode specific override for navigation visibility */
+.md3-navigation-rail:not(.dark) {
+  background: #d1d5db;
+  border-right: 1px solid #9ca3af;
+}
+
+/* Ensure text is dark and readable in light mode */
+.md3-navigation-rail:not(.dark) .md3-rail-destination,
+.md3-navigation-rail:not(.dark) .md3-rail-destination-label,
+.md3-navigation-rail:not(.dark) .md3-rail-title {
+  color: #1f2937;
+}
+
+/* Dark mode: ensure text is readable on dark surface */
+.md3-navigation-rail.dark .md3-rail-title {
+  color: var(--md-sys-color-primary);
+}
+
+.md3-navigation-rail.dark .md3-rail-destination,
+.md3-navigation-rail.dark .md3-rail-destination-label {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Scrollbar styling */
+.md3-rail-destinations::-webkit-scrollbar {
+  width: 4px;
+}
+
+.md3-rail-destinations::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.md3-rail-destinations::-webkit-scrollbar-thumb {
+  background: var(--md-sys-color-outline-variant);
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.md3-rail-destinations::-webkit-scrollbar-thumb:hover {
+  background: var(--md-sys-color-outline);
+}

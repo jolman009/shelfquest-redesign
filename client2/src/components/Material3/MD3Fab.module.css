@@ -1,0 +1,266 @@
+/* src/components/Material3/MD3Fab.module.css */
+
+/* ===============================================
+   MATERIAL DESIGN 3 FLOATING ACTION BUTTON (FAB)
+   =============================================== */
+
+.fab {
+  /* Positioning */
+  position: fixed;
+  z-index: 9997;
+
+  /* Reset */
+  border: none;
+  cursor: pointer;
+
+  /* Layout */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  /* Typography - MD3 Label Large */
+  font-family: var(--md-sys-typescale-label-large-font-family, "Google Sans", "Inter", system-ui, sans-serif);
+  font-size: var(--md-sys-typescale-label-large-font-size, 0.875rem);
+  font-weight: var(--md-sys-typescale-label-large-font-weight, 500);
+  line-height: var(--md-sys-typescale-label-large-line-height, 1.25rem);
+  letter-spacing: var(--md-sys-typescale-label-large-letter-spacing, 0.1px);
+
+  /* MD3 Level 3 Elevation */
+  box-shadow:
+    0px 2px 3px rgba(0, 0, 0, 0.3),
+    0px 6px 10px 4px rgba(0, 0, 0, 0.15);
+
+  /* Transition */
+  transition:
+    transform 0.15s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.15s cubic-bezier(0.2, 0, 0, 1),
+    background 0.15s cubic-bezier(0.2, 0, 0, 1);
+
+  /* Prevent text selection */
+  user-select: none;
+}
+
+/* ===== SIZES ===== */
+.fab.normal {
+  min-width: 56px;
+  height: var(--fab-size-normal, 56px);
+  border-radius: 16px;
+  padding: 0 16px;
+}
+
+.fab.small {
+  min-width: 40px;
+  height: var(--fab-size-small, 40px);
+  border-radius: 12px;
+  padding: 0 12px;
+}
+
+/* Extended FAB has more padding for label */
+.fab.extended {
+  padding: 0 20px;
+  min-width: auto; /* Allow to grow with label */
+}
+
+/* ===== VARIANTS (COLOR SCHEMES) ===== */
+
+/* Primary FAB (Default) */
+.fab.primary {
+  background: var(--md-sys-color-primary-container, #d1ddff);
+  color: var(--md-sys-color-on-primary-container, #001848);
+}
+
+.fab.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-sys-color-primary-container, #d1ddff) 92%, transparent);
+  box-shadow:
+    0px 4px 4px rgba(0, 0, 0, 0.3),
+    0px 8px 12px 6px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Secondary FAB */
+.fab.secondary {
+  background: var(--md-sys-color-secondary-container, #d5ead8);
+  color: var(--md-sys-color-on-secondary-container, #0d1f12);
+}
+
+.fab.secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-sys-color-secondary-container, #d5ead8) 92%, transparent);
+  box-shadow:
+    0px 4px 4px rgba(0, 0, 0, 0.3),
+    0px 8px 12px 6px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Tertiary FAB */
+.fab.tertiary {
+  background: var(--md-sys-color-tertiary-container, #ffddb3);
+  color: var(--md-sys-color-on-tertiary-container, #2d1600);
+}
+
+.fab.tertiary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--md-sys-color-tertiary-container, #ffddb3) 92%, transparent);
+  box-shadow:
+    0px 4px 4px rgba(0, 0, 0, 0.3),
+    0px 8px 12px 6px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* ===== INTERACTION STATES ===== */
+.fab:active:not(:disabled) {
+  transform: translateY(0) scale(0.95);
+  box-shadow:
+    0px 1px 2px rgba(0, 0, 0, 0.3),
+    0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+}
+
+.fab:disabled,
+.fab.disabled {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface, #1a1a1c) 12%, transparent);
+  color: color-mix(in srgb, var(--md-sys-color-on-surface, #1a1a1c) 38%, transparent);
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+/* ===== ICON & LABEL ===== */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.fab.small .icon {
+  font-size: 20px;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 599px) {
+  .fab.normal {
+    min-width: 48px;
+    height: 48px;          /* Slightly smaller but still touch-friendly */
+    padding: 0 12px;
+  }
+
+  .fab.normal .icon {
+    font-size: 20px;
+  }
+
+  .fab.small {
+    min-width: 36px;
+    height: 36px;          /* Proportional reduction */
+    padding: 0 10px;
+  }
+
+  .fab.small .icon {
+    font-size: 18px;
+  }
+
+  /* Use responsive tokens for positioning */
+  .fab {
+    bottom: var(--fab-bottom, 16px);
+    right: var(--fab-right, 16px);
+  }
+}
+
+/* Tablet optimization */
+@media (min-width: 600px) and (max-width: 839px) {
+  .fab {
+    bottom: var(--fab-bottom, 20px);
+    right: var(--fab-right, 20px);
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+  .fab {
+    transition: none;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+.fab:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary, #005cba);
+  outline-offset: 2px;
+}
+
+/* ===== DARK MODE ===== */
+/* Class-based dark mode (for manual theme toggle) */
+.fab.dark.primary {
+  background: rgb(165, 194, 255);  /* Bright blue that stands out */
+  color: rgb(0, 24, 72);  /* Dark blue text */
+  border: 2px solid rgba(255, 255, 255, 0.2);  /* Subtle border for definition */
+  box-shadow:
+    0px 2px 3px rgba(0, 0, 0, 0.5),
+    0px 6px 10px 4px rgba(0, 0, 0, 0.3);
+}
+
+.fab.dark.primary:hover:not(:disabled) {
+  background: rgb(145, 174, 235);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0px 4px 4px rgba(0, 0, 0, 0.5),
+    0px 8px 12px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Secondary FAB in dark mode */
+.fab.dark.secondary {
+  background: rgb(179, 255, 196);
+  color: rgb(13, 31, 18);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0px 2px 3px rgba(0, 0, 0, 0.5),
+    0px 6px 10px 4px rgba(0, 0, 0, 0.3);
+}
+
+.fab.dark.secondary:hover:not(:disabled) {
+  background: rgb(159, 235, 176);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0px 4px 4px rgba(0, 0, 0, 0.5),
+    0px 8px 12px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Tertiary FAB in dark mode */
+.fab.dark.tertiary {
+  background: rgb(255, 221, 179);
+  color: rgb(45, 22, 0);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0px 2px 3px rgba(0, 0, 0, 0.5),
+    0px 6px 10px 4px rgba(0, 0, 0, 0.3);
+}
+
+.fab.dark.tertiary:hover:not(:disabled) {
+  background: rgb(235, 201, 159);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0px 4px 4px rgba(0, 0, 0, 0.5),
+    0px 8px 12px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* System preference-based dark mode (fallback) */
+@media (prefers-color-scheme: dark) {
+  .fab.primary:not(.light) {
+    background: rgb(165, 194, 255);
+    color: rgb(0, 24, 72);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+      0px 2px 3px rgba(0, 0, 0, 0.5),
+      0px 6px 10px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .fab.primary:not(.light):hover:not(:disabled) {
+    background: rgb(145, 174, 235);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow:
+      0px 4px 4px rgba(0, 0, 0, 0.5),
+      0px 8px 12px 6px rgba(0, 0, 0, 0.35);
+  }
+}

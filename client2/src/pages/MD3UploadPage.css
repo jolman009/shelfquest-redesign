@@ -1,0 +1,702 @@
+/* MD3 Upload Page Styles */
+.md3-upload-page {
+  min-height: 100vh;
+  background: var(--md-sys-color-surface);
+  padding: max(2rem, env(safe-area-inset-top, 0px)) max(2rem, env(safe-area-inset-right, 0px)) max(2rem, env(safe-area-inset-bottom, 0px)) max(2rem, env(safe-area-inset-left, 0px));
+  overflow-x: clip;
+}
+
+.md3-upload-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Header */
+.md3-upload-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.md3-upload-header h1 {
+  color: var(--md-sys-color-on-surface);
+  margin-bottom: 0.5rem;
+}
+
+.md3-upload-header p {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Progress Steps */
+.md3-upload-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding: 0 2rem;
+}
+
+.md3-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  position: relative;
+}
+
+.md3-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--md-sys-color-surface-variant);
+  z-index: -1;
+}
+
+.md3-step-indicator {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--md-sys-color-surface-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.md3-step-indicator.active {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  transform: scale(1.1);
+}
+
+.md3-step-indicator.complete {
+  background: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+}
+
+.md3-step-label {
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+}
+
+.md3-step-label.active {
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
+}
+
+/* Upload Content Card */
+.md3-upload-content {
+  padding: 2rem;
+  min-height: 400px;
+}
+
+/* ========================================
+   LIGHT MODE – Increase contrast for inputs
+   ======================================== */
+
+/* Ensure the card surface is solid in light mode for readability */
+[data-theme="light"] .md3-upload-content,
+:root:not([data-theme="dark"]) .md3-upload-content,
+.light .md3-upload-content {
+  background: var(--md-sys-color-surface) !important;
+  border-color: var(--md-sys-color-outline);
+}
+
+/* Text fields: solid background and darker labels/text in light mode */
+[data-theme="light"] .md3-upload-details .md3-text-field__container,
+:root:not([data-theme="dark"]) .md3-upload-details .md3-text-field__container,
+.light .md3-upload-details .md3-text-field__container {
+  background: var(--md-sys-color-surface) !important;
+}
+
+[data-theme="light"] .md3-upload-details .md3-text-field__input,
+:root:not([data-theme="dark"]) .md3-upload-details .md3-text-field__input,
+.light .md3-upload-details .md3-text-field__input {
+  color: var(--md-sys-color-on-surface) !important;
+}
+
+[data-theme="light"] .md3-upload-details .md3-text-field__label,
+:root:not([data-theme="dark"]) .md3-upload-details .md3-text-field__label,
+.light .md3-upload-details .md3-text-field__label {
+  color: var(--md-sys-color-on-surface) !important;
+}
+
+/* Select field: align visual treatment with text fields */
+[data-theme="light"] .md3-upload-details .md3-select,
+:root:not([data-theme="dark"]) .md3-upload-details .md3-select,
+.light .md3-upload-details .md3-select {
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  border-color: var(--md-sys-color-outline);
+}
+
+[data-theme="light"] .md3-upload-details .md3-select-label,
+:root:not([data-theme="dark"]) .md3-upload-details .md3-select-label,
+.light .md3-upload-details .md3-select-label {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ========================================
+   DARK MODE - Easier on the eyes
+   ======================================== */
+
+/* Softer background for dark mode */
+[data-theme="dark"] .md3-upload-page,
+.dark .md3-upload-page {
+  background: #0f1419;
+}
+
+[data-theme="dark"] .md3-upload-content,
+.dark .md3-upload-content {
+  background: #1a1f2e !important;
+  border-color: #2d3748 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Softer, more readable text colors */
+[data-theme="dark"] .md3-upload-header h1,
+.dark .md3-upload-header h1 {
+  color: #e8eaed !important;
+  background: linear-gradient(135deg, #7ca9ff 0%, #b8d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="dark"] .md3-upload-header p,
+.dark .md3-upload-header p {
+  color: #b8bfc8 !important;
+}
+
+/* Dropzone - softer colors */
+[data-theme="dark"] .md3-dropzone .md-title-large,
+.dark .md3-dropzone .md-title-large {
+  color: #e8eaed !important;
+}
+
+[data-theme="dark"] .md3-dropzone .md-body-medium,
+.dark .md3-dropzone .md-body-medium,
+[data-theme="dark"] .md3-dropzone .on-surface-variant,
+.dark .md3-dropzone .on-surface-variant {
+  color: #b8bfc8 !important;
+}
+
+/* Dropzone */
+.md3-dropzone {
+  border: 2px dashed var(--md-sys-color-outline);
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: color-mix(in srgb, var(--md-sys-color-surface-variant) 30%, transparent);
+}
+
+/* Light mode upload content card background */
+[data-theme="light"] .md3-upload-content,
+.light .md3-upload-content,
+:not([data-theme="dark"]):not(.dark) .md3-upload-content {
+  background: linear-gradient(135deg, #d1d5db 0%, #b8bcc2 50%, #d1d5db 100%) !important;
+  border: 1px solid #9ca3af !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Light mode dropzone background fix */
+[data-theme="light"] .md3-dropzone,
+.light .md3-dropzone,
+:not([data-theme="dark"]):not(.dark) .md3-dropzone {
+  background: linear-gradient(135deg, #4b5563 0%, #6b7280 50%, #4b5563 100%) !important;
+}
+
+/* Light mode select field text color fix */
+[data-theme="light"] .md3-select-field,
+.light .md3-select-field,
+[data-theme="light"] .md3-select-field *,
+.light .md3-select-field *,
+:not([data-theme="dark"]):not(.dark) .md3-select-field,
+:not([data-theme="dark"]):not(.dark) .md3-select-field * {
+  color: black !important;
+}
+
+/* Light mode text visibility fixes */
+[data-theme="light"] .md3-dropzone .md-title-large,
+.light .md3-dropzone .md-title-large,
+:not([data-theme="dark"]):not(.dark) .md3-dropzone .md-title-large {
+  color: var(--md-sys-color-on-surface) !important;
+}
+
+[data-theme="light"] .md3-dropzone .md-body-medium,
+.light .md3-dropzone .md-body-medium,
+[data-theme="light"] .md3-dropzone .on-surface-variant,
+.light .md3-dropzone .on-surface-variant,
+:not([data-theme="dark"]):not(.dark) .md3-dropzone .md-body-medium,
+:not([data-theme="dark"]):not(.dark) .md3-dropzone .on-surface-variant {
+  color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+/* Dark mode dropzone - softer appearance */
+[data-theme="dark"] .md3-dropzone,
+.dark .md3-dropzone {
+  background: #242b3d !important;
+  border-color: #4a5568 !important;
+}
+
+[data-theme="dark"] .md3-dropzone:hover,
+.dark .md3-dropzone:hover {
+  background: #2d3548 !important;
+  border-color: #6b7fa8 !important;
+}
+
+/* Dark mode button - much softer colors */
+[data-theme="dark"] .md3-upload-actions .md3-button--filled,
+.dark .md3-upload-actions .md3-button--filled {
+  background: #5a7ba8 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .md3-upload-actions .md3-button--filled:hover,
+.dark .md3-upload-actions .md3-button--filled:hover {
+  background: #6b8ab6 !important;
+  box-shadow: 0 4px 12px rgba(90, 123, 168, 0.3) !important;
+}
+
+[data-theme="dark"] .md3-upload-actions .md3-button--text,
+.dark .md3-upload-actions .md3-button--text {
+  color: #9eb8d9 !important;
+}
+
+[data-theme="dark"] .md3-upload-actions .md3-button--text:hover,
+.dark .md3-upload-actions .md3-button--text:hover {
+  background: rgba(158, 184, 217, 0.1) !important;
+}
+
+/* Dark mode form field fixes - easier on eyes */
+[data-theme="dark"] .md3-select,
+.dark .md3-select {
+  background: #242b3d !important;
+  color: #e8eaed !important;
+  border-color: #4a5568 !important;
+}
+
+[data-theme="dark"] .md3-select:focus,
+.dark .md3-select:focus {
+  border-color: #6b8ab6 !important;
+  box-shadow: 0 0 0 2px rgba(107, 138, 182, 0.2) !important;
+}
+
+[data-theme="dark"] .md3-select-label,
+.dark .md3-select-label {
+  color: #b8bfc8 !important;
+}
+
+/* Fix MD3TextField in dark mode - softer colors */
+[data-theme="dark"] .md3-text-field,
+.dark .md3-text-field,
+[data-theme="dark"] .md3-text-field input,
+.dark .md3-text-field input,
+[data-theme="dark"] .md3-text-field textarea,
+.dark .md3-text-field textarea {
+  background: #242b3d !important;
+  color: #e8eaed !important;
+  border-color: #4a5568 !important;
+}
+
+[data-theme="dark"] .md3-text-field label,
+.dark .md3-text-field label {
+  color: #b8bfc8 !important;
+}
+
+[data-theme="dark"] .md3-text-field--focused input,
+.dark .md3-text-field--focused input,
+[data-theme="dark"] .md3-text-field--focused textarea,
+.dark .md3-text-field--focused textarea {
+  border-color: #6b8ab6 !important;
+}
+
+/* File preview in dark mode */
+[data-theme="dark"] .md3-file-info,
+.dark .md3-file-info {
+  background: #242b3d !important;
+  border: 1px solid #4a5568 !important;
+}
+
+[data-theme="dark"] .md3-file-info .md-label-large,
+.dark .md3-file-info .md-label-large {
+  color: #e8eaed !important;
+}
+
+[data-theme="dark"] .md3-file-info .md-label-small,
+.dark .md3-file-info .md-label-small {
+  color: #b8bfc8 !important;
+}
+
+/* Progress steps in dark mode */
+[data-theme="dark"] .md3-step-indicator,
+.dark .md3-step-indicator {
+  background: #2d3748 !important;
+  color: #b8bfc8 !important;
+}
+
+[data-theme="dark"] .md3-step-indicator.active,
+.dark .md3-step-indicator.active {
+  background: #5a7ba8 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .md3-step-indicator.complete,
+.dark .md3-step-indicator.complete {
+  background: #4a9d7f !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .md3-step-label,
+.dark .md3-step-label {
+  color: #b8bfc8 !important;
+}
+
+[data-theme="dark"] .md3-step-label.active,
+.dark .md3-step-label.active {
+  color: #9eb8d9 !important;
+}
+
+/* Progress bar in dark mode */
+[data-theme="dark"] .md3-upload-progress h3,
+.dark .md3-upload-progress h3 {
+  color: #e8eaed !important;
+}
+
+[data-theme="dark"] .md3-upload-progress p,
+.dark .md3-upload-progress p {
+  color: #b8bfc8 !important;
+}
+
+.md3-dropzone:hover {
+  border-color: var(--md-sys-color-primary);
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 10%, transparent);
+}
+
+.md3-dropzone.active {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary-container);
+  transform: scale(1.02);
+}
+
+.md3-dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.md3-dropzone-icon {
+  color: var(--md-sys-color-primary);
+}
+
+.md3-upload-button {
+  margin-top: 1rem;
+}
+
+/* File Preview */
+.md3-file-preview {
+  margin-bottom: 2rem;
+}
+
+.md3-file-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.file-icon {
+  flex: 0 0 auto;
+  color: var(--md-sys-color-primary);
+}
+
+/* Form Grid */
+.md3-form-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.md3-form-grid > *:nth-child(1),
+.md3-form-grid > *:nth-child(2) {
+  grid-column: span 1;
+}
+
+@media (min-width: 640px) {
+  .md3-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .md3-form-grid > *:nth-child(3),
+  .md3-form-grid > *:nth-child(4) {
+    grid-column: span 2;
+  }
+}
+
+/* Upload Actions */
+.md3-upload-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Safari/Mac specific button fixes */
+.md3-upload-actions .md3-button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.md3-upload-actions .md3-button:not([disabled]):not([aria-disabled="true"]) {
+  pointer-events: auto;
+  cursor: pointer !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ensure Safari respects button state */
+.md3-upload-actions .md3-button[disabled],
+.md3-upload-actions .md3-button[aria-disabled="true"] {
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+/* Safari click handling */
+@supports (-webkit-touch-callout: none) {
+  /* iOS/Safari specific styles */
+  .md3-upload-actions .md3-button {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  .md3-upload-actions .md3-button:not([disabled]) {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Progress State */
+.md3-upload-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.md3-progress-icon {
+  animation: spin 2s linear infinite;
+  color: var(--md-sys-color-primary);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Complete State */
+.md3-upload-complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.md3-success-icon {
+  color: var(--md-sys-color-tertiary);
+}
+
+/* Form Field Styling */
+.md3-select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.md3-select-label {
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.md3-select {
+  width: 100%;
+  min-height: var(--sq-control-min-size, 44px);
+  padding: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-size: 16px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.md3-select:focus {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 2px var(--md-sys-color-primary-container);
+}
+
+.md3-select:hover {
+  border-color: var(--md-sys-color-on-surface);
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .md3-dropzone {
+    background: color-mix(in srgb, var(--md-sys-color-surface-variant) 10%, transparent);
+  }
+
+  .md3-dropzone:hover {
+    background: color-mix(in srgb, var(--md-sys-color-primary-container) 20%, transparent);
+  }
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 1080px) {
+  .md3-upload-page {
+    padding: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+  }
+
+  .md3-upload-container {
+    max-width: 100%;
+  }
+
+  .md3-upload-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .md3-upload-header p {
+    font-size: 0.875rem;
+  }
+
+  /* Fix for progress steps in mobile */
+  .md3-upload-steps {
+    padding: 0 0.5rem;
+    overflow-x: auto;
+  }
+
+  .md3-step-indicator {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+  }
+
+  .md3-step-label {
+    font-size: 0.625rem;
+  }
+
+  /* Upload content padding */
+  .md3-upload-content {
+    padding: 1.5rem;
+  }
+
+  /* Dropzone mobile optimization */
+  .md3-dropzone {
+    padding: 2rem 1rem;
+  }
+
+  .md3-dropzone-icon {
+    font-size: 3rem;
+  }
+
+  /* Upload actions - CRITICAL FIX */
+  .md3-upload-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  /* Make buttons full width and touchable in mobile */
+  .md3-upload-actions .md3-button {
+    width: 100%;
+    min-height: 48px; /* Ensure touch target is large enough */
+    padding: 0 24px;
+    touch-action: manipulation; /* Prevent double-tap zoom */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Ensure buttons are always clickable */
+  .md3-upload-actions .md3-button:not([disabled]) {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+
+  /* Form grid mobile layout */
+  .md3-form-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .md3-form-grid > * {
+    grid-column: span 1 !important;
+  }
+
+  /* File info mobile */
+  .md3-file-info {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .file-icon {
+    font-size: 1.5rem;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  .md3-upload-page {
+    padding: max(0.5rem, env(safe-area-inset-top, 0px)) max(0.5rem, env(safe-area-inset-right, 0px)) max(0.5rem, env(safe-area-inset-bottom, 0px)) max(0.5rem, env(safe-area-inset-left, 0px));
+  }
+
+  .md3-upload-content {
+    padding: 1rem;
+  }
+
+  .md3-upload-header h1 {
+    font-size: 1.5rem;
+  }
+
+  /* Ensure even smaller screens have touchable buttons */
+  .md3-upload-actions .md3-button {
+    min-height: 56px; /* Even larger touch target for small phones */
+    font-size: 1rem;
+  }
+}
+
+/* Cloud Storage Divider */
+.md3-upload-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--md-sys-color-outline-variant);
+}
+
+.divider-text {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
