@@ -245,10 +245,11 @@ describe('App Component', () => {
   test('renders core app components', () => {
     renderAppWithRouter();
 
-    // Check that reading session timer is rendered (performance monitors are currently disabled)
-    expect(screen.getByTestId('reading-session-timer')).toBeInTheDocument();
+    // Unauthenticated users get the marketing landing page. The reading-session
+    // timer is gated off when shell_v2 is on (the redesign default).
+    expect(screen.getByTestId('login-link')).toBeInTheDocument();
+    expect(screen.getByTestId('register-link')).toBeInTheDocument();
 
-    // App structure should be intact
     const appElement = document.querySelector('.app');
     expect(appElement).toBeInTheDocument();
   });
@@ -256,32 +257,27 @@ describe('App Component', () => {
   test('renders landing page when not authenticated', async () => {
     renderAppWithRouter(['/']);
     
-    // Since we're not authenticated, should show landing page content
-    // We'll look for any text that might be on the landing page
     await waitFor(() => {
-      // The app should render without throwing errors
       const appElement = document.querySelector('.app');
       expect(appElement).toBeInTheDocument();
     });
+    expect(screen.getByTestId('login-link')).toBeInTheDocument();
   });
 
   test('handles different routes correctly', () => {
     renderAppWithRouter(['/']);
     
-    // Should render without crashing on the home route
     const appElement = document.querySelector('.app');
     expect(appElement).toBeInTheDocument();
   });
 
   test('renders with all required context providers', () => {
-    // This test ensures all the context providers are properly wrapped
     renderAppWithRouter();
 
-    // Check that the app renders without context-related errors
     const appElement = document.querySelector('.app');
     expect(appElement).toBeInTheDocument();
 
-    // Verify core components are present (confirms providers are working)
-    expect(screen.getByTestId('reading-session-timer')).toBeInTheDocument();
+    // Landing page still mounts inside the same provider tree.
+    expect(screen.getByTestId('login-link')).toBeInTheDocument();
   });
 });
