@@ -70,6 +70,17 @@ vi.mock('./contexts/AuthContext', () => ({
   useAuth: () => mockAuthContext
 }));
 
+vi.mock('./contexts/EntitlementsContext', () => ({
+  EntitlementsProvider: ({ children }) => children,
+  useEntitlements: () => ({
+    isPremium: false,
+    loading: false,
+    error: null,
+    openPremiumModal: vi.fn(),
+    refreshEntitlements: vi.fn(),
+  })
+}));
+
 // Mock other context providers
 const mockGamificationContext = {
   stats: {
@@ -147,6 +158,20 @@ vi.mock('./components/Material3', () => ({
     <button onClick={onClick} data-testid="md3-button" {...props}>
       {children}
     </button>
+  ),
+  MD3Dialog: ({ children, title, open, onClose, actions, ...props }) => (
+    open === false ? null : (
+      <div role="dialog" data-testid="md3-dialog" {...props}>
+        {title ? <h2>{title}</h2> : null}
+        {children}
+        {actions}
+      </div>
+    )
+  ),
+  MD3DialogActions: ({ children, ...props }) => (
+    <div data-testid="md3-dialog-actions" {...props}>
+      {children}
+    </div>
   ),
   MD3Card: ({ children, ...props }) => (
     <div data-testid="md3-card" {...props}>

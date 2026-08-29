@@ -110,11 +110,35 @@ const MD3Button = React.forwardRef(({
   };
 
   const handleKeyDown = (e) => {
-    if (href && e.key === ' ') {
+    if (disabled || loading) return;
+    // jsdom / fireEvent.keyDown does not synthesize the native click that
+    // real browsers fire for Enter/Space on <button>. Activate here for both
+    // buttons and href-rendered <a> tags, and preventDefault to avoid a second native activation.
+    if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      if (!disabled && !loading) e.currentTarget.click();
+      e.currentTarget.click();
     }
+    props.onKeyDown?.(e);
   };
+
+  const handleFocus = (e) => {
+    const ring = e.currentTarget.querySelector('.md3-focus-ring');
+    if (ring) ring.style.opacity = '1';
+    props.onFocus?.(e);
+  };
+
+  const handleBlur = (e) => {
+    const ring = e.currentTarget.querySelector('.md3-focus-ring');
+    if (ring) ring.style.opacity = '0';
+    props.onBlur?.(e);
+  };
+
+  const {
+    onKeyDown: _ignoredOnKeyDown,
+    onFocus: _ignoredOnFocus,
+    onBlur: _ignoredOnBlur,
+    ...restProps
+  } = props;
 
   return (
     <Comp
@@ -131,8 +155,22 @@ const MD3Button = React.forwardRef(({
       rel={rel}
       onPointerDown={disabled || loading ? undefined : onPointerDown}
       onKeyDown={handleKeyDown}
-      {...(loading || disabled ? {...props, onClick: undefined} : props)}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      {...(loading || disabled ? {...restProps, onClick: undefined} : restProps)}
     >
+      <span
+        className="md3-focus-ring"
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          borderRadius: 'inherit',
+          boxShadow: '0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 35%, transparent)',
+          pointerEvents: 'none',
+          opacity: 0,
+        }}
+      />
       {loading ? (
         <span aria-hidden className="loading-spinner" style={{
           width:s.icon, height:s.icon, border:'2px solid currentColor', borderTopColor:'transparent',

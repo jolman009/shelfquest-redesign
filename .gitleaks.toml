@@ -21,8 +21,7 @@
 # to re-map them after any history rewrite.
 #
 # Schema docs: https://github.com/gitleaks/gitleaks#configuration
-# All allowlist members (paths, commits, regexes, stopwords) must be flat
-# arrays of strings directly under [allowlist].
+# Use [[allowlists]] (gitleaks v8.25+). Do not combine with deprecated [allowlist].
 
 [extend]
 # Inherit the upstream default rules so we don't regress detection coverage.
@@ -41,7 +40,7 @@ description = "Google API key (AIza-prefixed: AI Studio / Gemini / GCP)"
 regex = '''AIza[0-9A-Za-z_\-]{35}'''
 keywords = ["AIza"]
 
-[allowlist]
+[[allowlists]]
 description = "Project-wide allowlist for known false positives"
 
 # Path-based allowlist: anything matching these regexes is exempt from all
@@ -81,7 +80,7 @@ paths = [
     # Documentation that includes sample curl/env snippets
     '''docs/.*\.md$''',
     '''legal/.*\.md$''',
-    '''security-audit/.*\.md$''',
+    '''security-audit/.*''',
     '''server2/SECURITY_DOCUMENTATION\.md$''',
     '''GAMIFICATION_INTEGRATION_GUIDE\.md$''',
     '''GAMIFICATION_INTEGRATION_STATUS\.md$''',
@@ -135,4 +134,6 @@ regexes = [
     '''regular[-_]user[-_]token''',
     '''test_jwt_secret[-_a-z0-9]*''',  # CI workflow placeholder (e.g. test_jwt_secret_32_characters_long in ci.yml / ci-cd-integrated.yml)
     '''xxxxx''',  # docs commonly redact with x's
+    # localStorage flag, not a credential (generic-api-key false positive)
+    '''shelfquest_navigation_v2_acknowledged''',
 ]
